@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aquaverse — Media Room</title>
+<meta name="description" content="Press & partner media library. Browse brand assets, photos, and videos hosted on Canto. No downloads on this page—links open in Canto." />
+<meta name="theme-color" content="#2563eb" />
+<link rel="icon" href="/media/favicon.ico" />
+<style>
+  :root{
+    --container:1200px; --bg:#fff; --text:#0f172a; --muted:#64748b; --border:#e5e7eb;
+    --blue:#2563eb; --blue-700:#1d4ed8; --green:#10b981; --amber:#f59e0b; --red:#ef4444;
+    --shadow:0 6px 18px rgba(2,6,23,.06); --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:var(--container);margin:0 auto;padding:0 16px}
+  .section{padding:56px 0}
+  .muted{color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;background:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;box-shadow:var(--shadow);font-weight:700}
+  .btn:hover{background:#f8fafc}
+  .btn-primary{background:var(--blue);border-color:transparent;color:#fff; padding: 10px; border-radius: 10px;}
+  .btn-primary:hover{background:var(--blue-700)}
+  .pill{display:inline-flex;align-items:center;border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:var(--shadow)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 0}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-bottom:1px solid var(--border)}
+  .hero h1{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.02em;margin:.2em 0 .1em}
+
+  /* Toolbar */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .toolbar .search{display:flex;gap:8px;align-items:center;flex:1;min-width:260px}
+  .toolbar input[type="search"]{flex:1;min-width:160px;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:6px 10px;background:#fff;font-size:12px;cursor:pointer}
+  .chip[data-active="true"]{outline:2px solid var(--blue)}
+
+  /* Cards grid */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:grid;gap:12px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .meta .dot{width:10px;height:10px;border-radius:999px;background:#d1d5db}
+  .meta .type-brand .dot{background:var(--blue)}
+  .meta .type-photo .dot{background:var(--green)}
+  .meta .type-video .dot{background:var(--amber)}
+  .meta .type-campaign .dot{background:#a78bfa}
+  .meta .type-press .dot{background:#94a3b8}
+  .meta .type-doc .dot{background:#60a5fa}
+  .foot{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* Two-column body */
+  .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:24px}
+  @media (max-width:1024px){.page{grid-template-columns:1fr}}
+  .sticky{position:sticky;top:84px;height:max-content}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  thead th{background:#f8fafc;color:var(--muted);font-size:12px}
+  th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+  td:last-child,th:last-child{text-align:right}
+
+  footer{border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Navigation Bar</title>
+    <style>
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main navbar */
+        .navbar { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 14px 0;
+        }
+        .nav-content { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+        .nav-left { 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+        }
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button */
+        .dropdown-btn {
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-btn:hover,
+        .dropdown.active .dropdown-btn {
+            background-color: #f1f5f9;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+
+        .dropdown.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 16px;
+            min-width: 320px;
+            z-index: 1000;
+            
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.2s ease;
+        }
+
+        .dropdown.active .dropdown-menu,
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+/* ---------- DROP-IN FIX ---------- */
+.dropdown-grid{
+  display:grid;
+  gap:8px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+/* single-item menus (About) – optional centre */
+.dropdown-grid[style*="grid-template-columns:1fr"]{
+  justify-items:center;
+}
+
+@media(max-width:768px){
+  .dropdown-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+        .dropdown-item {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.15s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .dropdown-item-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-item-desc {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Demo content */
+        .demo-content {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .demo-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top utility bar -->
+    <div class="util">
+        <div class="container util-row">
+            <div class="marquee">
+                <div>
+                    <a href="#updates" class="underline">New: Peak Season Partner Toolkit 2025 is live — Download the kit</a>
+                </div>
+            </div>
+            <div class="hidden-sm flex items-center gap-8">
+                <a href="#lang" class="underline">EN</a>
+                <a href="#status" class="flex items-center gap-4">
+                    <span class="status-dot"></span>
+                    <span>Status</span>
+                </a>
+                <a href="/login/login.html" class="underline">Partner Login</a>
+                <a href="/contact/contact.html" class="underline">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navbar -->
+    <div class="navbar">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="/index.html" class="flex items-center gap-4">
+                    <div class="logo"><img src="/media/aquaverselogo-alt.svg" style="width: 100px;"></div>
+                    <span class="fw-700">Aquaverse Partners</span>
+                </a>
+            </div>
+
+            <nav class="nav-menu hidden-sm">
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Build
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/doc/doc.html" class="dropdown-item">
+                                <div class="dropdown-item-title">API Docs</div>
+                                <div class="dropdown-item-desc">REST/GraphQL, quick starts, SDKs.</div>
+                            </a>
+                            <a href="/status/status.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Status</div>
+                                <div class="dropdown-item-desc">All systems operational.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Sell
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/catalog/cat.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Ticket Catalog</div>
+                                <div class="dropdown-item-desc">All products & pricing.</div>
+                            </a>
+                            <a href="/corporate/corp.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Corporate Bookings</div>
+                                <div class="dropdown-item-desc">Groups, MICE, offsites.</div>
+                            </a>
+                            <a href="/comission&terms/terms.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Commission & Terms</div>
+                                <div class="dropdown-item-desc">Clear revenue share.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Operate
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/qr spec/qr.html" class="dropdown-item">
+                                <div class="dropdown-item-title">QR Specs</div>
+                                <div class="dropdown-item-desc">Formats, DPI, samples.</div>
+                            </a>
+                            <a href="/inatgration/intagration.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Integrations</div>
+                                <div class="dropdown-item-desc">Soraso, Webflow Orders API.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Market
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/Media Room/media.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Media Library</div>
+                                <div class="dropdown-item-desc">Logos, images, videos.</div>
+                            </a>
+                            <a href="/brand guidline/brand.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Brand Guidelines</div>
+                                <div class="dropdown-item-desc">Usage rules & assets.</div>
+                            </a>
+                            <a href="/co-op market/market.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Co‑op Campaigns</div>
+                                <div class="dropdown-item-desc">Ready-to-run kits.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Learn
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/training_videos/videos.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Training Videos</div>
+                                <div class="dropdown-item-desc">Park 101, Sales, Ops.</div>
+                            </a>
+                            <a href="/webinars/webinars.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Webinars</div>
+                                <div class="dropdown-item-desc">Upcoming partner sessions.</div>
+                            </a>
+                            <a href="/knowledge_base/knowledge.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Knowledge Base</div>
+                                <div class="dropdown-item-desc">FAQs & guides.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        About
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/about/about.html" class="dropdown-item">
+                                <div class="dropdown-item-title">What is Aquaverse</div>
+                                <div class="dropdown-item-desc">The world of Sony IP.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="hidden-sm flex items-center gap-4">
+                <a class="btn btn-primary" href="/signup/signup.html">Get API Key ➜</a>
+                <a class="btn btn-secondary" href="/corporate/corp.html">Corporate Booking ➜</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add click functionality for dropdowns
+        document.querySelectorAll('.dropdown-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const dropdown = btn.closest('.dropdown');
+                const isActive = dropdown.classList.contains('active');
+                
+                // Close all other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+                
+                // Toggle current dropdown
+                if (!isActive) {
+                    dropdown.classList.add('active');
+                }
+                
+                e.stopPropagation();
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+        });
+
+        // Prevent dropdown from closing when clicking inside it
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+
+<!-- HERO -->
+<section class="hero section">
+  <div class="container">
+    <div class="badge">Press & Partners</div>
+    <h1>Media Room</h1>
+    <p class="muted">Browse official brand assets, photography, b-roll, and campaign toolkits. All items are hosted on <strong>Canto</strong>; this page only links to specific folders (no downloads here).</p>
+    <div class="badge" style="margin-top:8px">Tip: Bookmark the Canto folders you use often.</div>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<main class="container section page">
+  <!-- LEFT: Library -->
+  <div style="display:grid;gap:16px">
+    <!-- Toolbar -->
+    <div class="card">
+      <div class="toolbar">
+        <div class="search" style="flex:1">
+          <input id="q" type="search" placeholder="Search by title or tag…" />
+          <button class="btn" id="clear">Clear</button>
+        </div>
+        <div class="filters" aria-label="Filters">
+          <button class="chip" data-filter="brand" aria-pressed="false">Brand</button>
+          <button class="chip" data-filter="photo" aria-pressed="false">Photo</button>
+          <button class="chip" data-filter="video" aria-pressed="false">Video</button>
+          <button class="chip" data-filter="campaign" aria-pressed="false">Campaign</button>
+          <button class="chip" data-filter="press" aria-pressed="false">Press</button>
+          <button class="chip" data-filter="doc" aria-pressed="false">Docs</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div id="cards" class="cards" aria-live="polite"></div>
+
+    <!-- Changelog / Updates -->
+    <div class="card">
+      <h2 style="margin:0 0 6px">Updates & Changelog</h2>
+      <table>
+        <thead><tr><th>Date</th><th>Change</th><th>Folder</th></tr></thead>
+        <tbody id="changelog"></tbody>
+      </table>
+      <p class="muted" style="margin:8px 0 0">Need something not listed? Request access on the right →</p>
+    </div>
+
+    <!-- Usage Guidelines -->
+    <div class="card">
+      <h2 style="margin:0 0 6px">Usage & Credit</h2>
+      <ul style="margin:8px 0;padding-left:18px">
+        <li>Brand assets must follow the <a href="#" id="openBrandGuide">Brand Guidelines</a> (linked via Canto).</li>
+        <li>Photography: credit “Columbia Pictures Aquaverse” when required. Editorial use only unless stated otherwise.</li>
+        <li>Video b-roll is provided for edits/promotions about Aquaverse. Do not resell or redistribute.</li>
+        <li>Campaign toolkits include copy, aspect ratios, and safe areas. Use supplied PSD/AI templates in Canto.</li>
+        <li>For third-party logos or IP, ensure approvals via your Aquaverse contact.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RIGHT: Requests & Info -->
+  <aside class="sticky" style="display:grid;gap:16px">
+    <div class="card">
+      <h2 style="margin:0">Request Additional Access</h2>
+      <p class="muted" style="margin:.3em 0 8px">Tell us what you need. We’ll grant Canto permissions or share a collection link.</p>
+      <form id="access" novalidate>
+        <label for="company">Company / Outlet</label>
+        <input id="company" required />
+        <label for="name">Your Name</label>
+        <input id="name" required />
+        <label for="email">Email</label>
+        <input id="email" type="email" required />
+        <label for="purpose">Use Case</label>
+        <textarea id="purpose" placeholder="Press story, reseller campaign, OTA listing, etc."></textarea>
+        <label for="folders">Folders Requested (comma-separated)</label>
+        <input id="folders" placeholder="e.g., Press Photos 2025, B-roll 4K" />
+        <label style="display:flex;gap:8px;align-items:center;margin-top:8px">
+          <input id="agree" type="checkbox" /> I agree to be contacted about this request
+        </label>
+        <input type="text" id="hp" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn-primary" type="submit">Send Request</button>
+          <button class="btn" type="button" id="draftEmail">Draft Email</button>
+          <button class="btn" type="button" id="downloadJSON">Download JSON</button>
+        </div>
+        <div id="accessMsg" class="badge" style="margin-top:10px;display:none"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px">Press Contacts</h3>
+      <p class="muted" style="margin:0">Media enquiries: <a href="mailto:press@aquaverse.com">press@aquaverse.com</a><br/>B2B marketing: <a href="mailto:marketing@aquaverse.com">marketing@aquaverse.com</a></p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px">Policies</h3>
+      <ul style="margin:8px 0;padding-left:18px">
+        <li>No resale or redistribution of assets.</li>
+        <li>Do not alter logos; use approved lockups only.</li>
+        <li>Talent imagery may require model release; check Canto notes.</li>
+        <li>Always verify latest assets in Canto before publishing.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="container" style="padding:20px 0;display:flex;justify-content:space-between;align-items:center">
+    <div class="muted" style="font-size:12px">© <span id="year"></span> Columbia Pictures Aquaverse.</div>
+    <div style="display:flex;gap:10px;font-size:12px" class="muted"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ----- Data: Canto folders (EDIT THESE URLs) -----
+  const BRAND_GUIDE_URL = "https://canto.example.com/folder/brand-guidelines"; // update to real Canto URL
+  const DATA = [
+    {
+      id:"brand-logos", type:"brand", title:"Brand Logos (Master Lockups)",
+      url:"https://canto.example.com/folder/brand-logos", // replace
+      tags:["logo","vector","lockup","eps","svg"], updated:"2025-07-12",
+      desc:"Primary & secondary lockups (horizontal/stacked), in SVG/EPS/PNG. Usage notes in captions."
+    },
+    {
+      id:"brand-guidelines", type:"doc", title:"Brand Guidelines (PDF)",
+      url: BRAND_GUIDE_URL,
+      tags:["guide","colors","typography","clearspace"], updated:"2025-07-12",
+      desc:"Color, typography, minimum sizes, safe areas, and incorrect usage examples."
+    },
+    {
+      id:"press-photos-2025", type:"photo", title:"Press Photos 2025",
+      url:"https://canto.example.com/folder/press-photos-2025", // replace
+      tags:["press","pr","editorial","landscape","portrait"], updated:"2025-06-26",
+      desc:"Curated stills for media/editorial coverage. Captions include suggested credits."
+    },
+    {
+      id:"broll-4k", type:"video", title:"B-roll 4K",
+      url:"https://canto.example.com/folder/broll-4k", // replace
+      tags:["video","broll","4k","1080p","rides"], updated:"2025-05-30",
+      desc:"Attraction and atmosphere footage for broadcast & social edits."
+    },
+    {
+      id:"campaign-summer-2025", type:"campaign", title:"Campaign — Summer 2025 Toolkit",
+      url:"https://canto.example.com/folder/campaign-summer-2025", // replace
+      tags:["campaign","toolkit","psd","ai","copy"], updated:"2025-05-10",
+      desc:"Key art, PSD/AI templates, copy matrix, and aspect-ratio exports."
+    },
+    {
+      id:"campaign-songkran-2025", type:"campaign", title:"Campaign — Songkran 2025",
+      url:"https://canto.example.com/folder/campaign-songkran-2025", // replace
+      tags:["campaign","thai","festival","social"], updated:"2025-03-20",
+      desc:"Localized toolkits and social cutdowns for Songkran activations."
+    },
+    {
+      id:"venue-photos", type:"photo", title:"Venue & Attractions Photos",
+      url:"https://canto.example.com/folder/venue-photos", // replace
+      tags:["venue","park","attractions","rides"], updated:"2025-04-18",
+      desc:"General park photography: attractions, F&B, guest experience."
+    },
+    {
+      id:"press-releases", type:"press", title:"Press Releases (Archive)",
+      url:"https://canto.example.com/folder/press-releases", // replace
+      tags:["press","releases","news"], updated:"2025-08-01",
+      desc:"Official announcements. Each release links out to the full text and assets."
+    }
+  ];
+
+  const CHANGELOG = [
+    ["2025-08-01","Added July attendance photo set to Press Photos 2025","Press Photos 2025"],
+    ["2025-06-26","Refreshed hero images & credits","Press Photos 2025"],
+    ["2025-05-30","Published B-roll 4K selects for broadcast","B-roll 4K"],
+    ["2025-05-10","Summer 2025 toolkit released","Campaign — Summer 2025 Toolkit"]
+  ];
+
+  // ----- Render -----
+  const cardsEl = document.getElementById("cards");
+  const logEl = document.getElementById("changelog");
+  const qEl = document.getElementById("q");
+  const clearEl = document.getElementById("clear");
+  const chips = [...document.querySelectorAll(".chip")];
+
+  function card(item){
+    const tClass = "type-"+item.type;
+    return `
+      <article class="card" data-type="${item.type}" data-tags="${item.tags.join(",").toLowerCase()}">
+        <div class="meta ${tClass}">
+          <span class="dot" aria-hidden="true"></span>
+          <strong>${item.title}</strong>
+          <span class="badge" title="Last updated">Updated: ${item.updated}</span>
+        </div>
+        <p class="muted" style="margin:0">${item.desc}</p>
+        <div class="foot">
+          <a class="btn-primary" href="${item.url}" target="_blank" rel="noopener noreferrer">Open in Canto</a>
+          <button class="btn" data-copy="${item.url}">Copy link</button>
+        </div>
+      </article>
+    `;
+  }
+
+  function render(list){
+    cardsEl.innerHTML = list.map(card).join("");
+    // Attach copy handlers
+    cardsEl.querySelectorAll("button[data-copy]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const url = btn.getAttribute("data-copy");
+        navigator.clipboard.writeText(url).then(()=> toast("Link copied"));
+      });
+    });
+  }
+
+  function renderLog(){
+    logEl.innerHTML = CHANGELOG.map(([d,change,folder])=>`<tr><td>${d}</td><td>${change}</td><td>${folder}</td></tr>`).join("");
+  }
+  render(DATA);
+  renderLog();
+
+  // ----- Filters -----
+  function currentFilters(){
+    return chips.filter(c=>c.dataset.active==="true").map(c=>c.getAttribute("data-filter"));
+  }
+  function applyFilters(){
+    const q = (qEl.value||"").trim().toLowerCase();
+    const filters = currentFilters();
+    const filtered = DATA.filter(it=>{
+      const textHit = !q || it.title.toLowerCase().includes(q) || it.tags.join(" ").toLowerCase().includes(q);
+      const typeHit = !filters.length || filters.includes(it.type);
+      return textHit && typeHit;
+    });
+    render(filtered);
+    localStorage.setItem("media_filters", JSON.stringify({q, filters}));
+  }
+  chips.forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      const active = chip.dataset.active==="true";
+      chip.dataset.active = active ? "false" : "true";
+      chip.setAttribute("aria-pressed", !active);
+      chip.toggleAttribute("data-active", !active);
+      applyFilters();
+    });
+  });
+  qEl.addEventListener("input", applyFilters);
+  clearEl.addEventListener("click", ()=>{ qEl.value=""; chips.forEach(c=>{c.dataset.active="false"; c.removeAttribute("data-active"); c.setAttribute("aria-pressed","false");}); applyFilters(); });
+
+  // Restore saved filters
+  (function restore(){
+    try{
+      const s = JSON.parse(localStorage.getItem("media_filters")||"{}");
+      if(s.q){ qEl.value = s.q; }
+      if(s.filters){ chips.forEach(c=>{ if(s.filters.includes(c.dataset.filter)){ c.dataset.active="true"; c.setAttribute("aria-pressed","true"); c.toggleAttribute("data-active", true);} }); }
+      applyFilters();
+    }catch{}
+  })();
+
+  // Brand guideline quick link
+  document.getElementById("openBrandGuide").addEventListener("click", (e)=>{ e.preventDefault(); window.open(BRAND_GUIDE_URL, "_blank", "noopener"); });
+
+  // ----- Request access form -----
+  const accessForm = document.getElementById("access");
+  const accessMsg = document.getElementById("accessMsg");
+  function accessJSON(){
+    return {
+      created_at:new Date().toISOString(),
+      company:document.getElementById("company").value.trim(),
+      name:document.getElementById("name").value.trim(),
+      email:document.getElementById("email").value.trim(),
+      purpose:document.getElementById("purpose").value.trim(),
+      folders:document.getElementById("folders").value.trim(),
+      agree:document.getElementById("agree").checked
+    };
+  }
+  accessForm.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    if(document.getElementById("hp").value) return; // honeypot
+    const d = accessJSON();
+    if(!d.company || !d.name || !/.+@.+\..+/.test(d.email) || !d.agree){ flash("Please complete required fields & consent."); return; }
+    try{
+      const res = await fetch("/api/media-access", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(d)});
+      if(res.ok){ flash("Thanks! Your request was sent."); accessForm.reset(); return; }
+      throw new Error("no backend");
+    }catch{
+      // Fallback: draft email + JSON download
+      draftEmail(); downloadJSON(); flash("Drafted email & downloaded your request JSON.");
+    }
+  });
+  document.getElementById("draftEmail").addEventListener("click", draftEmail);
+  document.getElementById("downloadJSON").addEventListener("click", downloadJSON);
+
+  function draftEmail(){
+    const d = accessJSON();
+    const body = encodeURIComponent(
+`Company/Outlet: ${d.company}
+Name: ${d.name}
+Email: ${d.email}
+Folders requested: ${d.folders}
+Use case:
+${d.purpose || "(n/a)"}`
+    );
+    location.href = `mailto:press@aquaverse.com?subject=${encodeURIComponent("Media Room Access Request")}&body=${body}`;
+  }
+  function downloadJSON(){
+    const blob = new Blob([JSON.stringify(accessJSON(), null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob); const a=document.createElement("a");
+    a.href=url; a.download="aquaverse_media_access.json"; a.click(); URL.revokeObjectURL(url);
+  }
+
+  // ----- Small helpers -----
+  function flash(msg){ accessMsg.style.display='inline-flex'; accessMsg.textContent=msg; setTimeout(()=>accessMsg.style.display='none', 3200); }
+  let toastEl; function toast(msg){ if(!toastEl){ toastEl=document.createElement('div'); toastEl.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);z-index:100;opacity:0;transition:.2s'; document.body.appendChild(toastEl); } toastEl.textContent=msg; toastEl.style.opacity='1'; setTimeout(()=>toastEl.style.opacity='0',1200); }
+</script>
+</body>
+</html>

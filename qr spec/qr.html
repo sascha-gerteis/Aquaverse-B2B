@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aquaverse — QR Ticket Specs & Guest Experience</title>
+<meta name="description" content="Plain-English specs for Aquaverse QR tickets: what’s on the ticket, how guests receive it, what the QR looks like, how it’s used at entry, and best practices for partners." />
+<meta name="theme-color" content="#2563eb" />
+<link rel="icon" href="/media/favicon.ico" />
+<style>
+  :root{
+    --container:1200px; --bg:#ffffff; --text:#0f172a; --muted:#475569; --border:#e5e7eb; --panel:#fff;
+    --blue:#2563eb; --blue-700:#1d4ed8; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --violet:#7c3aed; --cyan:#06b6d4;
+    --shadow:0 8px 26px rgba(2,6,23,.08); --radius:16px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;min-width:0}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial;overflow-x:hidden}
+  img,svg,video{max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--mono);font-size:13px}
+  .container{max-width:var(--container);margin:0 auto;padding:0 16px;overflow-x:clip}
+  .section{padding:clamp(28px,4vw,56px) 0}
+  .muted{color:var(--muted)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;box-shadow:var(--shadow);font-weight:700}
+  .btn:hover{background:#f8fafc}
+  .btn:focus-visible{outline:3px solid #93c5fd; outline-offset:2px}
+  .btn-primary{background:var(--blue);border-color:transparent;color:#fff; padding: 10px; border-radius: 10px;}
+  .btn-primary:hover{background:var(--blue-700)}
+  .pill{display:inline-flex;align-items:center;border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:var(--shadow)}
+  .badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;background:#fff}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 0}
+  .hero{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-bottom:1px solid var(--border)}
+  .hero h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.02em;margin:.2em 0 .1em}
+
+  /* Layout */
+  .page{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,30vw,360px);gap:clamp(14px,2vw,24px);align-items:start}
+  @media (max-width:1100px){.page{grid-template-columns:1fr}}
+  .sticky{position:sticky;top:86px;height:max-content}
+
+  /* Grids & tables */
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .grid-2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .grid-3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
+  table{width:100%;border-collapse:collapse;min-width:740px}
+  th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+
+  /* Ticket preview */
+  .ticket{display:grid;grid-template-columns:1fr 180px;gap:12px;border:1px solid var(--border);border-radius:16px;padding:16px;background:#fff;box-shadow:var(--shadow)}
+  .t-head{display:flex;align-items:center;gap:10px}
+  .t-logo{width:32px;height:32px;border-radius:10px;background:var(--blue)}
+  .qr-sim{width:180px;height:180px;background:
+    conic-gradient(from .25turn, #000 0 25%, #fff 0 50%, #000 0 75%, #fff 0) top left/20px 20px repeat;
+    border:10px solid #fff; outline:1px solid var(--border); border-radius:6px}
+  @media (max-width:760px){ .ticket{grid-template-columns:1fr} .qr-sim{justify-self:center} }
+
+  /* Print */
+  @media print{ header,.sticky,.hero,footer{display:none !important} .card{break-inside:avoid} }
+
+  footer{border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+ <style>
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main navbar */
+        .navbar { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 14px 0;
+        }
+        .nav-content { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+        .nav-left { 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+        }
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button */
+        .dropdown-btn {
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-btn:hover,
+        .dropdown.active .dropdown-btn {
+            background-color: #f1f5f9;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+
+        .dropdown.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 16px;
+            min-width: 320px;
+            z-index: 1000;
+            
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.2s ease;
+        }
+
+        .dropdown.active .dropdown-menu,
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+/* ---------- DROP-IN FIX ---------- */
+.dropdown-grid{
+  display:grid;
+  gap:8px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+/* single-item menus (About) – optional centre */
+.dropdown-grid[style*="grid-template-columns:1fr"]{
+  justify-items:center;
+}
+
+@media(max-width:768px){
+  .dropdown-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+        .dropdown-item {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.15s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .dropdown-item-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-item-desc {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Demo content */
+        .demo-content {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .demo-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top utility bar -->
+    <div class="util">
+        <div class="container util-row">
+            <div class="marquee">
+                <div>
+                    <a href="#updates" class="underline">New: Peak Season Partner Toolkit 2025 is live — Download the kit</a>
+                </div>
+            </div>
+            <div class="hidden-sm flex items-center gap-8">
+                <a href="#lang" class="underline">EN</a>
+                <a href="#status" class="flex items-center gap-4">
+                    <span class="status-dot"></span>
+                    <span>Status</span>
+                </a>
+                <a href="/login/login.html" class="underline">Partner Login</a>
+                <a href="/contact/contact.html" class="underline">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navbar -->
+    <div class="navbar">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="/index.html" class="flex items-center gap-4">
+                    <div class="logo"><img src="/media/aquaverselogo-alt.svg"></div>
+                    <span class="fw-700">Aquaverse Partners</span>
+                </a>
+            </div>
+
+            <nav class="nav-menu hidden-sm">
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Build
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/doc/doc.html" class="dropdown-item">
+                                <div class="dropdown-item-title">API Docs</div>
+                                <div class="dropdown-item-desc">REST/GraphQL, quick starts, SDKs.</div>
+                            </a>
+                            <a href="/status/status.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Status</div>
+                                <div class="dropdown-item-desc">All systems operational.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Sell
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/catalog/cat.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Ticket Catalog</div>
+                                <div class="dropdown-item-desc">All products & pricing.</div>
+                            </a>
+                            <a href="/corporate/corp.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Corporate Bookings</div>
+                                <div class="dropdown-item-desc">Groups, MICE, offsites.</div>
+                            </a>
+                            <a href="/comission&terms/terms.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Commission & Terms</div>
+                                <div class="dropdown-item-desc">Clear revenue share.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Operate
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/qr spec/qr.html" class="dropdown-item">
+                                <div class="dropdown-item-title">QR Specs</div>
+                                <div class="dropdown-item-desc">Formats, DPI, samples.</div>
+                            </a>
+                            <a href="/inatgration/intagration.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Integrations</div>
+                                <div class="dropdown-item-desc">Soraso, Webflow Orders API.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Market
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/Media Room/media.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Media Library</div>
+                                <div class="dropdown-item-desc">Logos, images, videos.</div>
+                            </a>
+                            <a href="/brand guidline/brand.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Brand Guidelines</div>
+                                <div class="dropdown-item-desc">Usage rules & assets.</div>
+                            </a>
+                            <a href="/co-op market/market .html" class="dropdown-item">
+                                <div class="dropdown-item-title">Co‑op Campaigns</div>
+                                <div class="dropdown-item-desc">Ready-to-run kits.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Learn
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/training_videos/videos.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Training Videos</div>
+                                <div class="dropdown-item-desc">Park 101, Sales, Ops.</div>
+                            </a>
+                            <a href="/webinars/webinars.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Webinars</div>
+                                <div class="dropdown-item-desc">Upcoming partner sessions.</div>
+                            </a>
+                            <a href="/knowledge_base/knowledge.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Knowledge Base</div>
+                                <div class="dropdown-item-desc">FAQs & guides.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        About
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/about/about.html" class="dropdown-item">
+                                <div class="dropdown-item-title">What is Aquaverse</div>
+                                <div class="dropdown-item-desc">The world of Sony IP.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="hidden-sm flex items-center gap-4">
+                <a class="btn btn-primary" href="/signup/signup.html">Get API Key ➜</a>
+                <a class="btn btn-secondary" href="/corporate/corp.html">Corporate Booking ➜</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add click functionality for dropdowns
+        document.querySelectorAll('.dropdown-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const dropdown = btn.closest('.dropdown');
+                const isActive = dropdown.classList.contains('active');
+                
+                // Close all other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+                
+                // Toggle current dropdown
+                if (!isActive) {
+                    dropdown.classList.add('active');
+                }
+                
+                e.stopPropagation();
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+        });
+
+        // Prevent dropdown from closing when clicking inside it
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+
+<section class="hero section" aria-labelledby="page-title">
+  <div class="container">
+    <div class="badge">Ticketing</div>
+    <h1 id="page-title">QR Ticket Specs & Guest Experience</h1>
+    <p class="muted">What’s on an Aquaverse ticket, how guests receive it, what the QR looks like, and how it’s used at entry — explained for non‑technical readers with partner best practices.</p>
+    <div class="row" style="gap:8px;margin-top:8px">
+      <a class="btn-primary" href="#whats-included">What’s included</a>
+      <a class="btn" href="#delivery">Delivery</a>
+      <a class="btn" href="#qr-specs">QR specs</a>
+      <a class="btn" href="#use">How guests use it</a>
+      <a class="btn" href="#faq">FAQ</a>
+    </div>
+  </div>
+</section>
+
+<main id="main" class="container section page" role="main">
+  <!-- LEFT: content -->
+  <div style="display:grid;gap:16px;min-width:0">
+
+    <!-- Ticket preview & fields -->
+    <section id="whats-included" class="card">
+      <div class="row"><h2 style="margin:0">What’s included on the ticket</h2><span class="badge">Guest sees this</span></div>
+      <div class="ticket" style="margin-top:8px">
+        <div>
+          <div class="t-head"><div class="t-logo" aria-hidden="true"></div><div><strong>Aquaverse Day Pass</strong><div class="muted" style="font-size:12px">Order AV-248519 • Issued instantly</div></div></div>
+          <div class="grid-2" style="margin-top:10px">
+            <div class="card"><strong>Guest</strong><div class="muted">Alex Chen</div></div>
+            <div class="card"><strong>Visit date</strong><div class="muted">2025‑08‑12</div></div>
+            <div class="card"><strong>Quantity</strong><div class="muted">2 adults, 1 child</div></div>
+            <div class="card"><strong>Extras</strong><div class="muted">Locker, Meal voucher</div></div>
+          </div>
+          <ul style="padding-left:18px;margin:12px 0 0">
+            <li><strong>Important:</strong> Bring a valid ID matching the booking name if requested.</li>
+            <li>Ticket is <strong>one‑time use</strong>. Each guest gets a unique QR.</li>
+            <li>Arrive during your selected time window.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="qr-sim" role="img" aria-label="Sample QR code (illustrative)"></div>
+          <div class="muted" style="font-size:12px;margin-top:8px;text-align:center">QR shown at entry • High contrast • Clear border</div>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:8px">
+        <div class="card"><strong>Fields</strong><p class="muted">Order ID, guest name, ticket type, date/time, quantity, add‑ons, QR, instructions, terms.</p></div>
+        <div class="card"><strong>Formats</strong><p class="muted">Mobile‑friendly email (primary). PDF backup available. No app required.</p></div>
+        <div class="card"><strong>Languages</strong><p class="muted">English and Thai supported where available.</p></div>
+      </div>
+    </section>
+
+    <!-- Delivery -->
+    <section id="delivery" class="card">
+      <div class="row"><h2 style="margin:0">How guests receive tickets</h2><span class="badge">Instant delivery</span></div>
+      <div class="grid-3" style="margin-top:8px">
+        <div class="card"><h3 style="margin:0 0 6px">Email</h3><ul style="padding-left:18px;margin:6px 0"><li>Sent immediately after purchase</li><li>From: no-reply@aquaverse.com</li><li>Subject: “Your Aquaverse tickets”</li><li>Includes QR(s) and visit info</li></ul></div>
+        <div class="card"><h3 style="margin:0 0 6px">SMS (optional)</h3><ul style="padding-left:18px;margin:6px 0"><li>Short link to view tickets</li><li>Useful on travel days</li></ul></div>
+        <div class="card"><h3 style="margin:0 0 6px">Resend & manage</h3><ul style="padding-left:18px;margin:6px 0"><li>Guests can resend from the receipt page</li><li>Partners can request support to resend</li></ul></div>
+      </div>
+    </section>
+
+    <!-- QR specs (plain English) -->
+    <section id="qr-specs" class="card">
+      <div class="row"><h2 style="margin:0">QR code specifications</h2><span class="badge">Easy to scan</span></div>
+      <div class="grid-2" style="margin-top:8px">
+        <div class="card">
+          <h3 style="margin:0 0 6px">Format</h3>
+          <ul style="padding-left:18px;margin:6px 0">
+            <li>QR Code (Model 2), <em>error correction</em>: M or higher</li>
+            <li>Contents: short, secure link to ticket (tokenised)</li>
+            <li>One unique QR per ticket (group orders contain multiple QRs)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Size & contrast</h3>
+          <ul style="padding-left:18px;margin:6px 0">
+            <li>Digital: minimum <strong>240×240 px</strong></li>
+            <li>Print: minimum <strong>24 mm</strong> square (prefer 32 mm)</li>
+            <li>Quiet zone: clear border = <strong>4 modules</strong> (keep white)</li>
+            <li>High contrast: black on white (no gradients)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Do</h3>
+          <ul style="padding-left:18px;margin:6px 0"><li>Keep a white border around the code</li><li>Place on a plain background</li><li>Allow guests to zoom on mobile</li></ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Avoid</h3>
+          <ul style="padding-left:18px;margin:6px 0"><li>No filters or transparency over the code</li><li>Don’t invert colors</li><li>Don’t crop or compress heavily</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Using the ticket -->
+    <section id="use" class="card">
+      <div class="row"><h2 style="margin:0">How guests use their ticket</h2><span class="badge">At the gate</span></div>
+      <div class="grid-3" style="margin-top:8px">
+        <div class="card"><strong>1. Open ticket</strong><p class="muted">From email or SMS link. Screenshots also work.</p></div>
+        <div class="card"><strong>2. Show QR</strong><p class="muted">Brightness up; hold steady ~10 cm from scanner.</p></div>
+        <div class="card"><strong>3. Enter</strong><p class="muted">Scanner beeps; staff may check name/ID if needed.</p></div>
+      </div>
+      <div class="grid-2" style="margin-top:8px">
+        <div class="card"><h3 style="margin:0 0 6px">If there’s an issue</h3><ul style="padding-left:18px;margin:6px 0"><li>Try full brightness and remove screen protectors</li><li>Use the PDF backup or print version</li><li>Visit the ticket help desk with your Order ID</li></ul></div>
+        <div class="card"><h3 style="margin:0 0 6px">Rules</h3><ul style="padding-left:18px;margin:6px 0"><li>Single entry per QR; duplicates are rejected</li><li>Valid only for the selected date/time</li><li>Tampering voids the ticket</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Partner best practices -->
+    <section id="partner" class="card">
+      <div class="row"><h2 style="margin:0">Best practices for partners</h2><span class="badge">Share with your team</span></div>
+      <div class="grid-2" style="margin-top:8px">
+        <div class="card"><h3 style="margin:0 0 6px">Before visit</h3><ul style="padding-left:18px;margin:6px 0"><li>Remind guests to save the ticket email</li><li>Include “What to bring” and operating hours</li><li>Provide change/cancel policy clearly</li></ul></div>
+        <div class="card"><h3 style="margin:0 0 6px">Onsite</h3><ul style="padding-left:18px;margin:6px 0"><li>Place a poster with “Have your QR ready”</li><li>Separate entry lane for pre‑booked guests when possible</li><li>Train staff to check name/ID if flagged</li></ul></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="card">
+      <h2 style="margin:0 0 6px">FAQ</h2>
+      <details><summary><strong>Are screenshots accepted?</strong></summary><p class="muted">Yes, screenshots are usually scannable. The system validates each QR server‑side to prevent reuse.</p></details>
+      <details><summary><strong>Can one QR be used for multiple guests?</strong></summary><p class="muted">Each guest gets a unique QR. Group orders include multiple QRs grouped under one Order ID.</p></details>
+      <details><summary><strong>What if a guest doesn’t have data service?</strong></summary><p class="muted">They can present the saved email, screenshot, or a printed PDF version of the ticket.</p></details>
+      <details><summary><strong>Can partners generate their own QR codes?</strong></summary><p class="muted">No—please link to our checkout. We generate secure, one‑time QRs automatically after purchase.</p></details>
+    </section>
+
+    <!-- Sample ticket download (mock) -->
+    <section id="sample" class="card">
+      <div class="row"><h2 style="margin:0">Sample ticket</h2><span class="badge">For training only</span></div>
+      <p class="muted">Use this non‑scannable mock for training or internal decks.</p>
+      <div class="row" style="gap:8px"><button id="dlPng" class="btn">Download PNG</button><button id="printTicket" class="btn">Print</button></div>
+      <canvas id="tkCanvas" width="900" height="520" style="width:100%;max-width:900px;margin-top:10px;border:1px solid var(--border);border-radius:10px"></canvas>
+    </section>
+
+    <!-- Contacts -->
+    <section id="support" class="card">
+      <div class="row"><h2 style="margin:0">Support & escalation</h2><span class="badge">We’re here to help</span></div>
+      <div class="grid-3" style="margin-top:8px">
+        <div class="card"><strong>Trade desk</strong><p class="muted">agents@aquaverse.com</p></div>
+        <div class="card"><strong>On the day</strong><p class="muted">Ticket help desk at main gate</p></div>
+        <div class="card"><strong>Status page</strong><p class="muted"><a href="/status.html">System status & incidents</a></p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- RIGHT: sticky TOC -->
+  <aside class="sticky" aria-label="On this page">
+    <section class="card">
+      <div class="row" style="gap:8px"><h3 style="margin:0">On this page</h3><span class="badge" id="reading">—</span></div>
+      <div style="display:grid;gap:8px">
+        <input id="finder" type="search" class="btn" placeholder="Quick find section…" aria-label="Quick find" />
+        <nav id="toc" style="display:grid;gap:6px"></nav>
+      </div>
+    </section>
+    <section class="card">
+      <h3 style="margin:0 0 6px">Quick links</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="pill" href="/integration-overview.html">Exec overview</a>
+        <a class="pill" href="/knowledge.html">Knowledge base</a>
+        <a class="pill" href="/training.html">Training videos</a>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="container" style="padding:20px 0;display:flex;justify-content:space-between;align-items:center">
+    <div class="muted" style="font-size:12px">© <span id="year"></span> Columbia Pictures Aquaverse.</div>
+    <div style="display:flex;gap:10px;font-size:12px" class="muted"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- TOC build + quick find ----------
+  const toc=document.getElementById('toc');
+  const finder=document.getElementById('finder');
+  const sections=[...document.querySelectorAll('main section.card[id]')];
+  sections.forEach(sec=>{ const a=document.createElement('a'); a.href='#'+sec.id; const h=sec.querySelector('h2'); a.textContent=h? h.textContent.trim(): sec.id; a.className='btn'; a.style.whiteSpace='nowrap'; toc.appendChild(a); });
+  finder.addEventListener('input', ()=>{ const q=finder.value.toLowerCase(); [...toc.querySelectorAll('a')].forEach(a=> a.style.display = a.textContent.toLowerCase().includes(q)?'flex':'none'); });
+  const reading=document.getElementById('reading');
+  const obs=new IntersectionObserver(entries=>{
+    const vis=entries.filter(e=> e.isIntersecting).sort((a,b)=> b.intersectionRatio - a.intersectionRatio)[0];
+    if(!vis) return; const id=vis.target.id; const link=toc.querySelector(`a[href="#${id}"]`); if(link){ reading.textContent=link.textContent; [...toc.querySelectorAll('a')].forEach(a=> a.style.opacity = (a===link? '1':'0.6')); }
+  }, {rootMargin:'-40% 0px -55% 0px', threshold:[0,0.25,0.5,0.75,1]});
+  sections.forEach(sec=> obs.observe(sec));
+
+  // ---------- Simple mock ticket renderer (non‑scannable) ----------
+  const cvs=document.getElementById('tkCanvas');
+  const ctx=cvs.getContext('2d');
+  function drawMock(){
+    const w=cvs.width, h=cvs.height; ctx.clearRect(0,0,w,h);
+    // background
+    ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='#e5e7eb'; ctx.strokeRect(0,0,w,h);
+    // header
+    ctx.fillStyle='#2563eb'; ctx.fillRect(0,0,w,80);
+    ctx.fillStyle='#ffffff'; ctx.font='700 22px system-ui,Segoe UI,Roboto'; ctx.fillText('Aquaverse — Day Pass', 24, 50);
+    // details
+    ctx.fillStyle='#0f172a'; ctx.font='16px system-ui,Segoe UI,Roboto';
+    const lines=['Order AV-248519','Guest: Alex Chen','Visit date: 2025-08-12','Qty: 2 adults, 1 child','Extras: Locker, Meal voucher'];
+    lines.forEach((t,i)=> ctx.fillText(t, 24, 120 + i*28));
+    // QR placeholder box
+    const qx=w-260, qy=110, qs=200; ctx.fillStyle='#ffffff'; ctx.fillRect(qx-10,qy-10,qs+20,qs+20); ctx.strokeStyle='#e5e7eb'; ctx.strokeRect(qx-10,qy-10,qs+20,qs+20);
+    // draw fake QR pattern (not scannable)
+    function sq(x,y,s){ ctx.fillRect(qx+x,qy+y,s,s); }
+    ctx.fillStyle='#000000';
+    // finder squares
+    sq(0,0,60); ctx.clearRect(qx+12,qy+12,36,36); sq(12,12,12); sq(36,12,12); sq(12,36,36);
+    sq(qs-60,0,60); ctx.clearRect(qx+qs-48,qy+12,36,36); sq(qs-48,12,12); sq(qs-24,12,12); sq(qs-48,36,36);
+    sq(0,qs-60,60); ctx.clearRect(qx+12,qy+qs-48,36,36); sq(12,qs-48,12); sq(36,qs-48,12); sq(12,qs-24,36);
+    // random pattern
+    for(let y=0;y<20;y++){
+      for(let x=0;x<20;x++){
+        if(Math.random()>0.65) sq(4+x*8,4+y*8,6);
+      }
+    }
+    // footer note
+    ctx.fillStyle='#475569'; ctx.font='12px system-ui,Segoe UI,Roboto'; ctx.fillText('Show this QR at entry. Brightness up; hold steady ~10 cm.', 24, h-24);
+  }
+  drawMock();
+  document.getElementById('dlPng').addEventListener('click', ()=>{ const a=document.createElement('a'); a.download='aquaverse_sample_ticket.png'; a.href=cvs.toDataURL('image/png'); a.click(); });
+  document.getElementById('printTicket').addEventListener('click', ()=>{ const w=window.open(''); w.document.write('<img src="'+cvs.toDataURL('image/png')+'" style="max-width:100%"/>'); w.document.close(); w.focus(); w.print(); });
+</script>
+</body>
+</html>

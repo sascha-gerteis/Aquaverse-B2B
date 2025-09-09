@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aquaverse — Ticket Catalog</title>
+<meta name="description" content="Browse official Aquaverse ticket products for partners. Filter by type, season and channel; view net/gross pricing; export CSV; copy API payloads." />
+<meta name="theme-color" content="#2563eb" />
+<link rel="icon" href="/media/favicon.ico" />
+<style>
+  :root{
+    --container:1200px;
+    --bg:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e5e7eb; --panel:#ffffff;
+    --blue:#2563eb; --blue-700:#1d4ed8; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --violet:#7c3aed;
+    --shadow:0 8px 26px rgba(2,6,23,.08);
+    --radius:16px; --radius-lg:22px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:var(--container);margin:0 auto;padding:0 16px}
+  .section{padding:56px 0}
+  .muted{color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;box-shadow:var(--shadow);font-weight:700}
+  .btn:hover{background:#f8fafc}
+  .btn-primary{background:var(--blue);border-color:transparent;color:#fff; padding: 10px; border-radius: 10px;}
+  .btn-primary:hover{background:var(--blue-700)}
+  .pill{display:inline-flex;align-items:center;border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:var(--shadow)}
+  .badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;background:#fff}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 0}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-bottom:1px solid var(--border)}
+  .hero h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.02em;margin:.2em 0 .1em}
+
+  /* Page grid */
+  .page{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,28vw,420px);gap:24px;align-items:start}
+  @media (max-width:1024px){.page{grid-template-columns:1fr}}
+  .sticky{position:sticky;top:86px;height:max-content}
+
+  /* Toolbar */
+  .toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .tool-rows{display:grid;grid-template-columns:1fr;gap:10px}
+  .searchbar{display:flex;gap:8px;align-items:center}
+  .searchbar input[type="search"]{flex:1;border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:160px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:6px 10px;background:#fff;font-size:12px;cursor:pointer}
+  .chip[data-active="true"]{outline:2px solid var(--blue)}
+  .radio-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .radio{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);border-radius:999px;padding:6px 10px;background:#fff;cursor:pointer}
+  .radio input{accent-color:var(--blue)}
+
+  /* Cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .sku{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:12px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .price{font-size:22px;font-weight:800}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tag{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 8px;background:#fff}
+
+  /* Comparison table */
+  table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  thead th{background:#f8fafc;color:var(--muted);font-size:12px}
+  th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+  td:last-child,th:last-child{text-align:right}
+
+  footer{border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Navigation Bar</title>
+    <style>
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main navbar */
+        .navbar { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 14px 0;
+        }
+        .nav-content { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+        .nav-left { 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+        }
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button */
+        .dropdown-btn {
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-btn:hover,
+        .dropdown.active .dropdown-btn {
+            background-color: #f1f5f9;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+
+        .dropdown.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 16px;
+            min-width: 320px;
+            z-index: 1000;
+            
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.2s ease;
+        }
+
+        .dropdown.active .dropdown-menu,
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+/* ---------- DROP-IN FIX ---------- */
+.dropdown-grid{
+  display:grid;
+  gap:8px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+/* single-item menus (About) – optional centre */
+.dropdown-grid[style*="grid-template-columns:1fr"]{
+  justify-items:center;
+}
+
+@media(max-width:768px){
+  .dropdown-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+        .dropdown-item {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.15s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .dropdown-item-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-item-desc {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Demo content */
+        .demo-content {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .demo-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top utility bar -->
+    <div class="util">
+        <div class="container util-row">
+            <div class="marquee">
+                <div>
+                    <a href="#updates" class="underline">New: Peak Season Partner Toolkit 2025 is live — Download the kit</a>
+                </div>
+            </div>
+            <div class="hidden-sm flex items-center gap-8">
+                <a href="#lang" class="underline">EN</a>
+                <a href="#status" class="flex items-center gap-4">
+                    <span class="status-dot"></span>
+                    <span>Status</span>
+                </a>
+                <a href="/login/login.html" class="underline">Partner Login</a>
+                <a href="/contact/contact.html" class="underline">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navbar -->
+    <div class="navbar">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="/index.html" class="flex items-center gap-4">
+                    <div class="logo"><img src="/media/aquaverselogo-alt.svg"></div>
+                    <span class="fw-700">Aquaverse Partners</span>
+                </a>
+            </div>
+
+            <nav class="nav-menu hidden-sm">
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Build
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/doc/doc.html" class="dropdown-item">
+                                <div class="dropdown-item-title">API Docs</div>
+                                <div class="dropdown-item-desc">REST/GraphQL, quick starts, SDKs.</div>
+                            </a>
+                            <a href="/status/status.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Status</div>
+                                <div class="dropdown-item-desc">All systems operational.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Sell
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/catalog/cat.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Ticket Catalog</div>
+                                <div class="dropdown-item-desc">All products & pricing.</div>
+                            </a>
+                            <a href="/corporate/corp.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Corporate Bookings</div>
+                                <div class="dropdown-item-desc">Groups, MICE, offsites.</div>
+                            </a>
+                            <a href="/comission&terms/terms.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Commission & Terms</div>
+                                <div class="dropdown-item-desc">Clear revenue share.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Operate
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="#redeem" class="dropdown-item">
+                                <div class="dropdown-item-title">Redemption Flow</div>
+                                <div class="dropdown-item-desc">Sell → Deliver → Redeem.</div>
+                            </a>
+                            <a href="/qr spec/qr.html" class="dropdown-item">
+                                <div class="dropdown-item-title">QR Specs</div>
+                                <div class="dropdown-item-desc">Formats, DPI, samples.</div>
+                            </a>
+                            <a href="/inatgration/intagration.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Integrations</div>
+                                <div class="dropdown-item-desc">Soraso, Webflow Orders API.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Market
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/Media Room/media.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Media Library</div>
+                                <div class="dropdown-item-desc">Logos, images, videos.</div>
+                            </a>
+                            <a href="/brand guidline/brand.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Brand Guidelines</div>
+                                <div class="dropdown-item-desc">Usage rules & assets.</div>
+                            </a>
+                            <a href="/co-op market/market.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Co‑op Campaigns</div>
+                                <div class="dropdown-item-desc">Ready-to-run kits.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Learn
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/training_videos/videos.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Training Videos</div>
+                                <div class="dropdown-item-desc">Park 101, Sales, Ops.</div>
+                            </a>
+                            <a href="/webinars/webinars.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Webinars</div>
+                                <div class="dropdown-item-desc">Upcoming partner sessions.</div>
+                            </a>
+                            <a href="/knowledge_base/knowledge.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Knowledge Base</div>
+                                <div class="dropdown-item-desc">FAQs & guides.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        About
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/about/about.html" class="dropdown-item">
+                                <div class="dropdown-item-title">What is Aquaverse</div>
+                                <div class="dropdown-item-desc">The world of Sony IP.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="hidden-sm flex items-center gap-4">
+                <a class="btn btn-primary" href="/signup/signup.html">Get API Key ➜</a>
+                <a class="btn btn-secondary" href="/corporate/corp.html">Corporate Booking ➜</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add click functionality for dropdowns
+        document.querySelectorAll('.dropdown-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const dropdown = btn.closest('.dropdown');
+                const isActive = dropdown.classList.contains('active');
+                
+                // Close all other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+                
+                // Toggle current dropdown
+                if (!isActive) {
+                    dropdown.classList.add('active');
+                }
+                
+                e.stopPropagation();
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+        });
+
+        // Prevent dropdown from closing when clicking inside it
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+
+
+<!-- HERO -->
+<section class="hero section">
+  <div class="container">
+    <div class="badge">B2B • OTAs • Resellers • Corporate</div>
+    <h1>Ticket Catalog</h1>
+    <p class="muted">Browse official Aquaverse ticket products. Filter by type, season and channel. Toggle net vs gross, copy SKUs & API payloads, and export the filtered list to CSV.</p>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<main class="container section page">
+  <!-- LEFT: Catalog -->
+  <div style="display:grid;gap:16px">
+    <!-- Toolbar -->
+    <div class="card">
+      <div class="toolbar">
+        <div class="tool-rows">
+          <div class="searchbar">
+            <input id="q" type="search" placeholder="Search by title, SKU, or tag…" />
+            <button class="btn" id="clear">Clear</button>
+          </div>
+          <div class="row">
+            <div class="filters" aria-label="Filters">
+              <button class="chip" data-filter="type:adult">Adult</button>
+              <button class="chip" data-filter="type:child">Child</button>
+              <button class="chip" data-filter="type:family">Family</button>
+              <button class="chip" data-filter="type:vip">VIP</button>
+              <button class="chip" data-filter="season:standard">Standard</button>
+              <button class="chip" data-filter="season:peak">Peak</button>
+              <button class="chip" data-filter="season:low">Low</button>
+              <button class="chip" data-filter="channel:ota">OTA</button>
+              <button class="chip" data-filter="channel:reseller">Reseller</button>
+              <button class="chip" data-filter="channel:corporate">Corporate</button>
+              <button class="chip" data-filter="status:active">Active</button>
+              <button class="chip" data-filter="status:paused">Paused</button>
+            </div>
+            <div class="radio-row">
+              <label class="radio"><input type="radio" name="priceView" value="net" checked/> Net (ex VAT)</label>
+              <label class="radio"><input type="radio" name="priceView" value="gross"/> Gross (incl VAT)</label>
+              <label class="radio"><input type="checkbox" id="vatSwitch" checked/> VAT 7%</label>
+              <label class="radio">Sort
+                <select id="sortBy">
+                  <option value="pop">Popularity</option>
+                  <option value="price-asc">Price ↑</option>
+                  <option value="price-desc">Price ↓</option>
+                  <option value="title">Title</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected summary -->
+    <div id="selectedBar" class="card" style="display:none">
+      <div class="row">
+        <div><strong><span id="selCount">0</span> selected</strong> <span class="muted">— quick actions</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="btnCompare">Compare</button>
+          <button class="btn" id="btnCopySkus">Copy SKUs</button>
+          <button class="btn" id="btnCopyPayload">Copy API payload</button>
+          <button class="btn" id="btnClearSel">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div id="cards" class="cards" aria-live="polite"></div>
+
+    <!-- Comparison (appears on demand) -->
+    <div id="compareWrap" class="card" style="display:none">
+      <div class="row">
+        <h2 style="margin:0">Comparison</h2>
+        <button class="btn" id="closeCompare">Close</button>
+      </div>
+      <div class="muted" style="margin:6px 0 10px">Up to 6 SKUs.</div>
+      <div style="overflow:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU</th><th>Title</th><th>Type</th><th>Season</th><th>Channel</th>
+              <th>Validity</th><th>Blackouts</th><th>Status</th><th>Net</th><th>Gross</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="card">
+      <h2 style="margin:0 0 6px">Usage Notes</h2>
+      <ul style="padding-left:18px;margin:8px 0">
+        <li>SKUs map 1:1 to API <code>product_id</code>. Use “Copy API payload” to seed your integration.</li>
+        <li>Child age bands are enforced at turnstile scan; VIP products may require ID matching.</li>
+        <li>Gross price includes VAT when the toggle is on. Net price excludes VAT.</li>
+        <li>Blackout dates are hard stops; seasonal peak pricing applies to specified ranges.</li>
+      </ul>
+      <p class="muted" style="margin:8px 0 0">See <a href="/docs.html">Docs</a> → “Products & Pricing” for full rules.</p>
+    </div>
+  </div>
+
+  <!-- RIGHT: Tools -->
+  <aside class="sticky" style="display:grid;gap:16px">
+    <div class="card">
+      <h2 style="margin:0 0 6px">Export & Tools</h2>
+      <div class="row"><div class="muted">Filtered items</div><div><strong id="countFiltered">0</strong></div></div>
+      <div class="row"><div class="muted">Price view</div><div><strong id="priceViewLabel">Net (ex VAT)</strong></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn-primary" id="btnCsv">Download CSV</button>
+        <button class="btn" id="btnCopyList">Copy visible SKUs</button>
+        <a class="btn" href="/docs.html#products" target="_self" rel="noopener">Open API Docs</a>
+      </div>
+      <p class="muted" style="margin:10px 0 0">Adjust filters/price view on the left, then export.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px">Legend</h3>
+      <div class="meta"><span class="tag">Adult/Child/VIP/Family</span><span class="tag">Season: Low/Standard/Peak</span><span class="tag">Channel: OTA/Reseller/Corporate</span></div>
+      <p class="muted" style="margin:8px 0 0">Paused SKUs are hidden from API search but kept for reporting.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="container" style="padding:20px 0;display:flex;justify-content:space-between;align-items:center">
+    <div class="muted" style="font-size:12px">© <span id="year"></span> Columbia Pictures Aquaverse.</div>
+    <div style="display:flex;gap:10px;font-size:12px" class="muted"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ----- Demo catalog data (edit/extend freely) -----
+  const DATA = [
+    {sku:'AQ-AD-STD', title:'Adult Day Pass', type:'adult', season:'standard', channel:'ota', status:'active', net:990, vat:0.07, popularity:98, validity:'1 day', blackouts:'None', product_id:'prod_1001', barcode:'QR', age:'12+', notes:'General admission 10:00–17:00'},
+    {sku:'AQ-CH-STD', title:'Child Day Pass', type:'child', season:'standard', channel:'ota', status:'active', net:690, vat:0.07, popularity:96, validity:'1 day', blackouts:'None', product_id:'prod_1002', barcode:'QR', age:'3–11', notes:'Children 3–11 years'},
+    {sku:'AQ-AD-PK',  title:'Adult Peak Day Pass', type:'adult', season:'peak', channel:'ota', status:'active', net:1150, vat:0.07, popularity:92, validity:'1 day', blackouts:'As posted', product_id:'prod_1011', barcode:'QR', age:'12+', notes:'Peak calendar applies'},
+    {sku:'AQ-CH-PK',  title:'Child Peak Day Pass', type:'child', season:'peak', channel:'ota', status:'active', net:840, vat:0.07, popularity:90, validity:'1 day', blackouts:'As posted', product_id:'prod_1012', barcode:'QR', age:'3–11', notes:'Peak calendar applies'},
+    {sku:'AQ-VIP-STD',title:'VIP Hosted (Adult)', type:'vip', season:'standard', channel:'reseller', status:'active', net:1690, vat:0.07, popularity:88, validity:'Day', blackouts:'Select', product_id:'prod_1100', barcode:'PDF417', age:'12+', notes:'Priority hosting + Cabana'},
+    {sku:'AQ-VIP-CH', title:'VIP Hosted (Child)', type:'vip', season:'standard', channel:'reseller', status:'active', net:1290, vat:0.07, popularity:86, validity:'Day', blackouts:'Select', product_id:'prod_1101', barcode:'PDF417', age:'3–11', notes:'VIP, child rate'},
+    {sku:'AQ-FAM-4',  title:'Family Pack (2A + 2C)', type:'family', season:'standard', channel:'reseller', status:'active', net:2990, vat:0.07, popularity:85, validity:'Day', blackouts:'None', product_id:'prod_1200', barcode:'QR', age:'Mixed', notes:'Bundle pricing'},
+    {sku:'AQ-AD-LOW', title:'Adult Low-Season', type:'adult', season:'low', channel:'corporate', status:'active', net:850, vat:0.07, popularity:75, validity:'Day', blackouts:'Weather', product_id:'prod_1300', barcode:'QR', age:'12+', notes:'Restricted season'},
+    {sku:'AQ-SCH-GRP',title:'School Group (per pax)', type:'child', season:'standard', channel:'corporate', status:'active', net:450, vat:0.07, popularity:83, validity:'Day', blackouts:'School terms', product_id:'prod_1400', barcode:'QR', age:'3–17', notes:'Weekdays only'},
+    {sku:'AQ-AD-AR',  title:'After-Hours (Adult)', type:'vip', season:'standard', channel:'corporate', status:'paused', net:1200, vat:0.07, popularity:40, validity:'Event', blackouts:'By event', product_id:'prod_1500', barcode:'QR', age:'12+', notes:'Private events only'},
+    {sku:'AQ-CH-AR',  title:'After-Hours (Child)', type:'vip', season:'standard', channel:'corporate', status:'paused', net:900, vat:0.07, popularity:38, validity:'Event', blackouts:'By event', product_id:'prod_1501', barcode:'QR', age:'3–11', notes:'Private events only'},
+    {sku:'AQ-AD-TH',  title:'Thai Resident Adult', type:'adult', season:'standard', channel:'reseller', status:'active', net:890, vat:0.07, popularity:77, validity:'Day', blackouts:'None', product_id:'prod_1600', barcode:'QR', age:'12+', notes:'Local ID required'},
+  ];
+
+  // ----- Elements -----
+  const cardsEl = document.getElementById('cards');
+  const qEl = document.getElementById('q');
+  const clearEl = document.getElementById('clear');
+  const chips = [...document.querySelectorAll('.chip')];
+  const sortEl = document.getElementById('sortBy');
+  const priceRadios = [...document.querySelectorAll('input[name="priceView"]')];
+  const vatSwitch = document.getElementById('vatSwitch');
+  const countFilteredEl = document.getElementById('countFiltered');
+  const priceViewLabel = document.getElementById('priceViewLabel');
+
+  const selectedBar = document.getElementById('selectedBar');
+  const selCount = document.getElementById('selCount');
+  const btnCompare = document.getElementById('btnCompare');
+  const btnCopySkus = document.getElementById('btnCopySkus');
+  const btnCopyPayload = document.getElementById('btnCopyPayload');
+  const btnClearSel = document.getElementById('btnClearSel');
+
+  const compareWrap = document.getElementById('compareWrap');
+  const compareBody = document.getElementById('compareBody');
+  const closeCompare = document.getElementById('closeCompare');
+
+  const btnCsv = document.getElementById('btnCsv');
+  const btnCopyList = document.getElementById('btnCopyList');
+
+  // ----- State -----
+  let state = {
+    q: '',
+    filters: new Set(),
+    sort: 'pop',
+    priceView: 'net', // 'net' | 'gross'
+    includeVAT: true,
+    selected: new Set(), // skus
+  };
+
+  function savePrefs(){
+    localStorage.setItem('catalog_prefs', JSON.stringify({q:state.q, filters:[...state.filters], sort:state.sort, priceView:state.priceView, includeVAT:state.includeVAT}));
+  }
+  function loadPrefs(){
+    try{
+      const s = JSON.parse(localStorage.getItem('catalog_prefs')||'{}');
+      if(s.q){ state.q = s.q; qEl.value = s.q; }
+      if(Array.isArray(s.filters)){ state.filters = new Set(s.filters); chips.forEach(ch=>{ if(state.filters.has(ch.dataset.filter)){ ch.dataset.active="true"; } }); }
+      if(s.sort){ state.sort = s.sort; sortEl.value = s.sort; }
+      if(s.priceView){ state.priceView = s.priceView; priceRadios.forEach(r=> r.checked = (r.value===s.priceView)); }
+      if(typeof s.includeVAT==='boolean'){ state.includeVAT = s.includeVAT; vatSwitch.checked = s.includeVAT; }
+    }catch{}
+  }
+
+  // ----- Helpers -----
+  function matchesFilters(item){
+    if(!state.filters.size) return true;
+    for(const f of state.filters){
+      const [k,v] = f.split(':');
+      if(item[k] !== v) return false;
+    }
+    return true;
+  }
+  function matchesQuery(item){
+    if(!state.q) return true;
+    const t = (item.title+' '+item.sku+' '+(item.notes||'')).toLowerCase();
+    return t.includes(state.q.toLowerCase());
+  }
+  function priceOf(item){
+    const gross = item.net * (state.includeVAT ? (1+item.vat) : 1);
+    return state.priceView==='net' ? item.net : Math.round(gross);
+  }
+  function currencyTHB(x){ return new Intl.NumberFormat(undefined,{style:'currency',currency:'THB',maximumFractionDigits:0}).format(x); }
+
+  function sortList(list){
+    switch(state.sort){
+      case 'price-asc': return list.sort((a,b)=> priceOf(a)-priceOf(b));
+      case 'price-desc': return list.sort((a,b)=> priceOf(b)-priceOf(a));
+      case 'title': return list.sort((a,b)=> a.title.localeCompare(b.title));
+      default: return list.sort((a,b)=> b.popularity - a.popularity);
+    }
+  }
+
+  // ----- Rendering -----
+  function card(item){
+    const pv = state.priceView==='net' ? 'Net (ex VAT)' : ('Gross '+(state.includeVAT?'(incl VAT)':'(VAT off)'));
+    const p = priceOf(item);
+    const isSel = state.selected.has(item.sku);
+    const statusBadge = item.status==='active' ? '' : '<span class="badge" title="Paused" style="background:#fffbe6;border-color:#fde68a;color:#7c2d12">Paused</span>';
+    return `
+      <article class="card" data-sku="${item.sku}" data-type="${item.type}" data-season="${item.season}" data-channel="${item.channel}" data-status="${item.status}">
+        <div class="row">
+          <div>
+            <strong>${item.title}</strong><br/>
+            <span class="sku muted">${item.sku}</span>
+          </div>
+          <label class="radio" title="Select for comparison / export"><input type="checkbox" class="sel" ${isSel?'checked':''}/> Select</label>
+        </div>
+        <div class="row">
+          <div class="price">${currencyTHB(p)}</div>
+          <div class="muted" style="font-size:12px">${pv}</div>
+        </div>
+        <div class="meta" style="margin-top:6px">
+          <span class="tag">${cap(item.type)}</span>
+          <span class="tag">Season: ${cap(item.season)}</span>
+          <span class="tag">Channel: ${cap(item.channel)}</span>
+          <span class="tag">Validity: ${item.validity}</span>
+          ${statusBadge}
+        </div>
+        <details style="margin-top:6px">
+          <summary class="muted">Validity & Terms</summary>
+          <div class="muted" style="margin-top:6px">
+            <div><strong>Blackouts:</strong> ${item.blackouts}</div>
+            <div><strong>Age band:</strong> ${item.age}</div>
+            <div><strong>Barcode:</strong> ${item.barcode}</div>
+            <div><strong>Notes:</strong> ${item.notes||'-'}</div>
+            <div><strong>API product_id:</strong> <code class="sku">${item.product_id}</code></div>
+          </div>
+        </details>
+        <div class="row" style="margin-top:10px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" data-copy="${item.sku}">Copy SKU</button>
+            <button class="btn" data-payload="${item.sku}">Copy API payload</button>
+          </div>
+          <a class="btn" href="/docs.html#products" title="Product API docs">Docs</a>
+        </div>
+      </article>
+    `;
+  }
+
+  function render(list){
+    cardsEl.innerHTML = list.map(card).join('');
+    countFilteredEl.textContent = list.length;
+    priceViewLabel.textContent = state.priceView==='net' ? 'Net (ex VAT)' : ('Gross '+(state.includeVAT?'(incl VAT)':'(VAT off)'));
+    // Wire buttons & selectors in cards
+    cardsEl.querySelectorAll('button[data-copy]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ navigator.clipboard.writeText(btn.dataset.copy).then(()=> toast('SKU copied')); });
+    });
+    cardsEl.querySelectorAll('button[data-payload]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const sku = btn.dataset.payload;
+        const item = DATA.find(x=>x.sku===sku);
+        const payload = {
+          product_id: item.product_id,
+          sku: item.sku,
+          quantity: 1,
+          pricing: state.priceView, // 'net' or 'gross'
+          include_vat: state.includeVAT,
+        };
+        navigator.clipboard.writeText(JSON.stringify(payload,null,2)).then(()=> toast('API payload copied'));
+      });
+    });
+    cardsEl.querySelectorAll('.sel').forEach(chk=>{
+      chk.addEventListener('change', (e)=>{
+        const sku = e.target.closest('[data-sku]').dataset.sku;
+        if(e.target.checked) state.selected.add(sku); else state.selected.delete(sku);
+        updateSelectedBar();
+      });
+    });
+  }
+
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+  function apply(){
+    const filtered = DATA.filter(x=> matchesFilters(x) && matchesQuery(x));
+    sortList(filtered);
+    render(filtered);
+    savePrefs();
+  }
+
+  // ----- Selected bar / comparison -----
+  function updateSelectedBar(){
+    const n = state.selected.size;
+    selCount.textContent = n;
+    selectedBar.style.display = n ? 'block' : 'none';
+  }
+
+  btnClearSel.addEventListener('click', ()=>{ state.selected.clear(); updateSelectedBar(); apply(); });
+  btnCopySkus.addEventListener('click', ()=>{
+    const t = [...state.selected].join(', ');
+    if(!t){ toast('No SKUs selected'); return; }
+    navigator.clipboard.writeText(t).then(()=> toast('Selected SKUs copied'));
+  });
+  btnCopyPayload.addEventListener('click', ()=>{
+    if(!state.selected.size){ toast('No SKUs selected'); return; }
+    const items = [...state.selected].map(sku=>{
+      const it = DATA.find(x=>x.sku===sku);
+      return {product_id: it.product_id, sku: it.sku, quantity:1};
+    });
+    const payload = {pricing: state.priceView, include_vat: state.includeVAT, items};
+    navigator.clipboard.writeText(JSON.stringify(payload,null,2)).then(()=> toast('API payload copied'));
+  });
+  btnCompare.addEventListener('click', ()=>{
+    const list = [...state.selected].slice(0,6).map(sku=> DATA.find(x=>x.sku===sku));
+    if(!list.length){ toast('Select SKUs first'); return; }
+    compareBody.innerHTML = list.map(it=>`
+      <tr>
+        <td class="sku">${it.sku}</td>
+        <td>${it.title}</td>
+        <td>${cap(it.type)}</td>
+        <td>${cap(it.season)}</td>
+        <td>${cap(it.channel)}</td>
+        <td>${it.validity}</td>
+        <td>${it.blackouts}</td>
+        <td>${cap(it.status)}</td>
+        <td>${currencyTHB(it.net)}</td>
+        <td>${currencyTHB(Math.round(it.net*(1+(vatSwitch.checked?it.vat:0))))}</td>
+      </tr>
+    `).join('');
+    compareWrap.style.display = 'block';
+    compareWrap.scrollIntoView({behavior:'smooth'});
+  });
+  closeCompare.addEventListener('click', ()=>{ compareWrap.style.display='none'; });
+
+  // ----- Toolbar wiring -----
+  qEl.addEventListener('input', ()=>{ state.q = qEl.value.trim(); apply(); });
+  clearEl.addEventListener('click', ()=>{ qEl.value=''; state.q=''; chips.forEach(c=> c.dataset.active='false'); state.filters.clear(); apply(); });
+
+  chips.forEach(ch=>{
+    ch.addEventListener('click', ()=>{
+      const key = ch.dataset.filter;
+      const on = ch.dataset.active==='true';
+      ch.dataset.active = on ? 'false' : 'true';
+      if(on){ state.filters.delete(key); } else { state.filters.add(key); }
+      apply();
+    });
+  });
+
+  sortEl.addEventListener('change', ()=>{ state.sort = sortEl.value; apply(); });
+
+  priceRadios.forEach(r=> r.addEventListener('change', ()=>{
+    if(r.checked){ state.priceView = r.value; apply(); }
+  }));
+  vatSwitch.addEventListener('change', ()=>{ state.includeVAT = vatSwitch.checked; apply(); });
+
+  // ----- Export buttons -----
+  btnCsv.addEventListener('click', ()=>{
+    const rows = [['sku','title','type','season','channel','status','net_THB','gross_THB','vat','validity','blackouts','product_id']];
+    const visible = [...cardsEl.querySelectorAll('[data-sku]')].map(card=>{
+      const sku = card.dataset.sku;
+      return DATA.find(x=>x.sku===sku);
+    });
+    visible.forEach(it=>{
+      const gross = Math.round(it.net*(1+(vatSwitch.checked?it.vat:0)));
+      rows.push([it.sku,it.title,it.type,it.season,it.channel,it.status,it.net,gross,it.vat,it.validity,it.blackouts,it.product_id]);
+    });
+    const csv = rows.map(r=> r.map(v=>{
+      const s = String(v??''); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+    }).join(',')).join('\n');
+    const blob = new Blob([csv],{type:'text/csv'}); const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download='aquaverse_catalog.csv'; a.click(); URL.revokeObjectURL(url);
+  });
+
+  btnCopyList.addEventListener('click', ()=>{
+    const visibleSkus = [...cardsEl.querySelectorAll('[data-sku]')].map(el=> el.dataset.sku).join(', ');
+    navigator.clipboard.writeText(visibleSkus).then(()=> toast('Visible SKUs copied'));
+  });
+
+  // ----- Init -----
+  loadPrefs();
+  apply();
+
+  // Tiny toast
+  let toastEl;
+  function toast(msg){
+    if(!toastEl){
+      toastEl=document.createElement('div');
+      toastEl.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);z-index:100;opacity:0;transition:.2s';
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent=msg; toastEl.style.opacity='1'; setTimeout(()=>toastEl.style.opacity='0',1200);
+  }
+</script>
+</body>
+</html>

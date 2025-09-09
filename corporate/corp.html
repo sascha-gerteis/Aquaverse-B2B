@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aquaverse — Corporate & Group Bookings</title>
+<meta name="description" content="Plan corporate days, school outings, and private events at Aquaverse. Simple four-step flow with live pricing and a partner-ready RFP." />
+<meta name="theme-color" content="#2563eb" />
+<link rel="icon" href="/media/favicon.ico" />
+<style>
+  :root{
+    --container:1200px;
+    --bg:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e5e7eb; --panel:#ffffff;
+    --blue:#2563eb; --blue-700:#1d4ed8; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --violet:#7c3aed;
+    --shadow:0 8px 30px rgba(2,6,23,.08);
+    --radius:16px; --radius-lg:22px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:var(--container);margin:0 auto;padding:0 16px}
+  .section{padding:56px 0}
+  .muted{color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:#fff;cursor:pointer;box-shadow:var(--shadow);font-weight:700}
+  .btn:hover{background:#f8fafc}
+  .btn-primary{background:var(--blue);border-color:transparent;color:#fff; padding: 10px; border-radius: 10px;}
+  .btn-primary:hover{background:var(--blue-700)}
+  .pill{display:inline-flex;align-items:center;border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:var(--shadow)}
+  .badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;background:#fff}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .shadow{box-shadow:var(--shadow)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 0}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-bottom:1px solid var(--border)}
+  .hero h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.02em;margin:.2em 0 .1em}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+  .kpis .box{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff;text-align:center}
+  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  /* Page grid */
+  .page{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,28vw,420px);gap:28px;align-items:start}
+  @media (max-width:1024px){.page{grid-template-columns:1fr}}
+  .sticky{position:sticky;top:86px;height:max-content}
+
+  /* Stepper */
+  .stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0}
+  .stepper .step{display:flex;gap:10px;align-items:center;justify-content:flex-start;border:1px solid var(--border);border-radius:12px;background:#fff;padding:8px}
+  .step .num{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;font-weight:800;background:#eef2ff;color:#3730a3}
+  .step[data-active="true"]{outline:2px solid var(--blue)}
+  @media (max-width:900px){.stepper{grid-template-columns:repeat(2,1fr)}}
+
+  /* Forms */
+  label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:10px;outline:none;background:#fff}
+  input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  textarea{min-height:104px;resize:vertical}
+  .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .rows-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:920px){.rows,.rows-2{grid-template-columns:1fr}}
+
+  /* Radio cards */
+  .rc-group{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px}
+  @media (max-width:1160px){.rc-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.rc-group{grid-template-columns:1fr}}
+  .rc{position:relative;border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff}
+  .rc input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .rc h4{margin:.2em 0 .1em}
+  .rc p{margin:0}
+  .rc[data-selected="true"]{outline:2px solid var(--blue)}
+
+  /* Toggle rows (add-ons) */
+  .toggle{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff}
+  .switch{--w:42px;--h:26px;position:relative;width:var(--w);height:var(--h);border-radius:999px;background:#e5e7eb;transition:.2s}
+  .switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:.2s}
+  .switch[data-on="true"]{background:#86efac}
+  .switch[data-on="true"]::after{left:calc(var(--w) - 23px)}
+
+  /* Tables */
+  table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  thead th{background:#f8fafc;color:var(--muted);font-size:12px}
+  th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+  td:last-child,th:last-child{text-align:right}
+
+  /* Helpers */
+  .hint{font-size:12px;color:var(--muted)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  @media (max-width:1024px){.grid-3{grid-template-columns:1fr}}
+  footer{border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Navigation Bar</title>
+    <style>
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main navbar */
+        .navbar { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 14px 0;
+        }
+        .nav-content { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+        .nav-left { 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+        }
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button */
+        .dropdown-btn {
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-btn:hover,
+        .dropdown.active .dropdown-btn {
+            background-color: #f1f5f9;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+
+        .dropdown.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 16px;
+            min-width: 320px;
+            z-index: 1000;
+            
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.2s ease;
+        }
+
+        .dropdown.active .dropdown-menu,
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+/* ---------- DROP-IN FIX ---------- */
+.dropdown-grid{
+  display:grid;
+  gap:8px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+/* single-item menus (About) – optional centre */
+.dropdown-grid[style*="grid-template-columns:1fr"]{
+  justify-items:center;
+}
+
+@media(max-width:768px){
+  .dropdown-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+        .dropdown-item {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.15s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .dropdown-item-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-item-desc {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Demo content */
+        .demo-content {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .demo-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top utility bar -->
+    <div class="util">
+        <div class="container util-row">
+            <div class="marquee">
+                <div>
+                    <a href="#updates" class="underline">New: Peak Season Partner Toolkit 2025 is live — Download the kit</a>
+                </div>
+            </div>
+            <div class="hidden-sm flex items-center gap-8">
+                <a href="#lang" class="underline">EN</a>
+                <a href="#status" class="flex items-center gap-4">
+                    <span class="status-dot"></span>
+                    <span>Status</span>
+                </a>
+                <a href="/login/login.html" class="underline">Partner Login</a>
+                <a href="/contact/contact.html" class="underline">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navbar -->
+    <div class="navbar">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="/index.html" class="flex items-center gap-4">
+                    <div class="logo"><img src="/media/aquaverselogo-alt.svg"></div>
+                    <span class="fw-700">Aquaverse Partners</span>
+                </a>
+            </div>
+
+            <nav class="nav-menu hidden-sm">
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Build
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/doc/doc.html" class="dropdown-item">
+                                <div class="dropdown-item-title">API Docs</div>
+                                <div class="dropdown-item-desc">REST/GraphQL, quick starts, SDKs.</div>
+                            </a>
+                            <a href="/status/status.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Status</div>
+                                <div class="dropdown-item-desc">All systems operational.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Sell
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/catalog/cat.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Ticket Catalog</div>
+                                <div class="dropdown-item-desc">All products & pricing.</div>
+                            </a>
+                            <a href="/corporate/corp.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Corporate Bookings</div>
+                                <div class="dropdown-item-desc">Groups, MICE, offsites.</div>
+                            </a>
+                            <a href="/comission&terms/terms.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Commission & Terms</div>
+                                <div class="dropdown-item-desc">Clear revenue share.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Operate
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/qr spec/qr.html" class="dropdown-item">
+                                <div class="dropdown-item-title">QR Specs</div>
+                                <div class="dropdown-item-desc">Formats, DPI, samples.</div>
+                            </a>
+                            <a href="/inatgration/intagration.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Integrations</div>
+                                <div class="dropdown-item-desc">Soraso, Webflow Orders API.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Market
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/Media Room/media.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Media Library</div>
+                                <div class="dropdown-item-desc">Logos, images, videos.</div>
+                            </a>
+                            <a href="/brand guidline/brand.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Brand Guidelines</div>
+                                <div class="dropdown-item-desc">Usage rules & assets.</div>
+                            </a>
+                            <a href="/co-op market/market.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Co‑op Campaigns</div>
+                                <div class="dropdown-item-desc">Ready-to-run kits.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Learn
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/training_videos/videos.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Training Videos</div>
+                                <div class="dropdown-item-desc">Park 101, Sales, Ops.</div>
+                            </a>
+                            <a href="/webinars/webinars.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Webinars</div>
+                                <div class="dropdown-item-desc">Upcoming partner sessions.</div>
+                            </a>
+                            <a href="/knowledge_base/knowledge.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Knowledge Base</div>
+                                <div class="dropdown-item-desc">FAQs & guides.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        About
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/about/about.html" class="dropdown-item">
+                                <div class="dropdown-item-title">What is Aquaverse</div>
+                                <div class="dropdown-item-desc">The world of Sony IP.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="hidden-sm flex items-center gap-4">
+                <a class="btn btn-primary" href="/signup/signup.html">Get API Key ➜</a>
+                <a class="btn btn-secondary" href="/corporate/corp.html">Corporate Booking ➜</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add click functionality for dropdowns
+        document.querySelectorAll('.dropdown-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const dropdown = btn.closest('.dropdown');
+                const isActive = dropdown.classList.contains('active');
+                
+                // Close all other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+                
+                // Toggle current dropdown
+                if (!isActive) {
+                    dropdown.classList.add('active');
+                }
+                
+                e.stopPropagation();
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+        });
+
+        // Prevent dropdown from closing when clicking inside it
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+
+<!-- HERO -->
+<section class="hero section">
+  <div class="container">
+    <div class="badge">Groups • MICE • Schools</div>
+    <h1>Corporate & Group Bookings</h1>
+    <p class="muted">A streamlined 4-step flow your team (and partners) can use without training. Pick a date and headcount, choose a package, add options, and submit a partner-ready RFP. Live pricing on the right.</p>
+    <div class="kpis">
+      <div class="box"><div class="muted" style="font-size:12px">Max Capacity</div><div style="font-size:22px;font-weight:800">6,000+</div></div>
+      <div class="box"><div class="muted" style="font-size:12px">Coach Parking</div><div style="font-size:22px;font-weight:800">40+ bays</div></div>
+      <div class="box"><div class="muted" style="font-size:12px">Private Hire</div><div style="font-size:22px;font-weight:800">After-hours</div></div>
+      <div class="box"><div class="muted" style="font-size:12px">Catering</div><div style="font-size:22px;font-weight:800">Halal/Intl</div></div>
+    </div>
+    <div class="stepper">
+      <div class="step" data-active="true"><div class="num">1</div><div><strong>Date & Size</strong><div class="hint">Pick date & headcount</div></div></div>
+      <div class="step"><div class="num">2</div><div><strong>Package</strong><div class="hint">Choose an option</div></div></div>
+      <div class="step"><div class="num">3</div><div><strong>Add-ons</strong><div class="hint">Meals, transfers…</div></div></div>
+      <div class="step"><div class="num">4</div><div><strong>RFP</strong><div class="hint">Send request</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<main class="container section page">
+  <!-- LEFT: Steps -->
+  <div style="display:grid;gap:18px">
+    <!-- STEP 1 -->
+    <section class="card" id="step1">
+      <h2 style="margin:0 0 6px">1) Date & Attendance</h2>
+      <div class="rows">
+        <div>
+          <label for="eventDate">Event Date</label>
+          <input id="eventDate" type="date" />
+          <div class="hint" id="capHint" style="margin-top:6px">Capacity: <strong>Good</strong></div>
+        </div>
+        <div>
+          <label for="arrival">Arrival Time</label>
+          <input id="arrival" type="time" value="10:00" />
+          <div class="hint">Usual park check-in from 10:00</div>
+        </div>
+        <div>
+          <label for="timezone">Timezone</label>
+          <input id="timezone" value="Asia/Bangkok" />
+        </div>
+      </div>
+      <div class="rows-2" style="margin-top:10px;align-items:end">
+        <div>
+          <label for="adults">Adults</label>
+          <input id="adults" type="number" min="0" value="60" />
+        </div>
+        <div>
+          <label for="children">Children</label>
+          <input id="children" type="number" min="0" value="40" />
+        </div>
+      </div>
+      <p class="hint" style="margin-top:10px">Volume discounts unlock automatically at 100 / 250 / 500 guests.</p>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card" id="step2">
+      <h2 style="margin:0 0 6px">2) Select a Package</h2>
+      <div class="rc-group" id="pkgGroup">
+        <label class="rc">
+          <input type="radio" name="pkg" value="day" checked />
+          <h4>Day Pass</h4>
+          <p class="muted">10:00–17:00 park access</p>
+          <div class="hint" style="margin-top:6px">From THB 990 adult / 690 child</div>
+        </label>
+        <label class="rc">
+          <input type="radio" name="pkg" value="vip" />
+          <h4>VIP Hosted</h4>
+          <p class="muted">Priority hosting + Cabana</p>
+          <div class="hint" style="margin-top:6px">From THB 1,690 adult / 1,290 child</div>
+        </label>
+        <label class="rc">
+          <input type="radio" name="pkg" value="after" />
+          <h4>After-Hours (Private)</h4>
+          <p class="muted">Park buy-out after close</p>
+          <div class="hint" style="margin-top:6px">Custom timing & scope</div>
+        </label>
+        <label class="rc">
+          <input type="radio" name="pkg" value="school" />
+          <h4>School Day</h4>
+          <p class="muted">Mon–Fri educational rates</p>
+          <div class="hint" style="margin-top:6px">From THB 650 adult / 450 child</div>
+        </label>
+        
+      </div>
+    </section>
+    <!-- ADD-ON: Buffet (collapsible) -->
+<section class="addon-list" style="display:grid;gap:14px">
+  <details id="addon-buffet" class="addon-card" aria-labelledby="addon-buffet-title">
+    <summary class="addon-summary">
+      <div class="addon-left">
+        <strong id="addon-buffet-title" style="font-size:18px">Buffet</strong>
+        <div class="addon-sub muted">Self-service buffet with tiers and menu selection.</div>
+      </div>
+      <div class="addon-right">
+        <span id="bf-summary-badge" class="chip">Not selected</span>
+        <span id="bf-summary-text" class="muted" style="font-size:12px">Click to choose menu</span>
+        <span class="chev" aria-hidden>▾</span>
+      </div>
+    </summary>
+
+    <!-- BEGIN: Buffet selector (inline drawer, no modal) -->
+    <section id="buffet-addon" class="bf-wrap" aria-labelledby="bf-title" style="margin-top:12px">
+      <style>
+        /* wrapper + summary styles (scoped) */
+        .addon-card{border:1px solid #e5e7eb;border-radius:14px;background:#fff;box-shadow:0 8px 26px rgba(2,6,23,.08)}
+        .addon-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;cursor:pointer}
+        .addon-summary .addon-left{min-width:0}
+        .addon-summary .addon-sub{color:#475569}
+        .addon-summary .addon-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .addon-summary .chip{border:1px solid #e5e7eb;border-radius:999px;padding:2px 10px;background:#fff;font-size:12px}
+        .addon-summary .chev{margin-left:4px;opacity:.65}
+        #addon-buffet[open] .addon-summary .chev{transform:rotate(180deg)}
+
+        /* Buffet module (scoped) */
+        #buffet-addon{ --bf-border:#e5e7eb; --bf-muted:#475569; --bf-blue:#2563eb; --bf-bg:#fff; --bf-shadow:0 8px 26px rgba(2,6,23,.08); color:#0f172a; font:16px/1.55 system-ui,Segoe UI,Roboto,Helvetica,Arial }
+        #buffet-addon *{ box-sizing:border-box; min-width:0 }
+        #buffet-addon .muted{ color:var(--bf-muted) }
+        #buffet-addon .bf-card{ background:#fff;border:1px solid var(--bf-border);border-radius:14px;box-shadow:var(--bf-shadow);padding:16px; z-index: 1; }
+        #buffet-addon .bf-btn{ display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--bf-border);border-radius:12px;background:#fff;font-weight:700;cursor:pointer;box-shadow:var(--bf-shadow) }
+        #buffet-addon .bf-btn--primary{ background:var(--bf-blue);color:#fff;border-color:transparent }
+        #buffet-addon .bf-badge{ display:inline-flex;align-items:center;border:1px solid var(--bf-border);border-radius:999px;padding:2px 10px;font-size:12px;background:#fff;white-space:nowrap }
+        #buffet-addon .bf-grid{ display:grid;gap:14px;grid-template-columns:minmax(0,1fr) clamp(260px,28vw,360px); z-index: 1; }
+        @media (max-width:1100px){ #buffet-addon .bf-grid{ grid-template-columns:1fr } }
+        #buffet-addon .bf-sticky{ position:sticky;top:84px;height:max-content }
+        #buffet-addon details.bf-cat{ border:1px solid var(--bf-border);border-radius:12px;padding:10px;background:#fff }
+        #buffet-addon details[open]{ box-shadow:var(--bf-shadow) }
+        #buffet-addon details summary{ cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px }
+        #buffet-addon .bf-items{ display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:10px }
+        #buffet-addon .bf-item{ display:grid;gap:6px;border:1px solid var(--bf-border);border-radius:12px;padding:10px;background:#fff }
+        #buffet-addon .bf-row{ display:flex;flex-wrap:wrap;align-items:center;gap:8px }
+        #buffet-addon .bf-controls{ display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr)) }
+        #buffet-addon .bf-pill{ display:flex;align-items:center;gap:8px;border:1px solid var(--bf-border);background:#fff;padding:8px 12px;border-radius:999px;font-weight:600 }
+        #buffet-addon .bf-tiers{ display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr)) }
+        #buffet-addon .bf-tier{ border:2px solid var(--bf-border);border-radius:12px;padding:10px }
+        #buffet-addon .bf-tier input{ display:none }
+        #buffet-addon .bf-tier label{ display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-weight:700 }
+        #buffet-addon .bf-tier small{ display:block;color:var(--bf-muted) }
+        #buffet-addon .bf-tier input:checked + label{ border-color:var(--bf-blue);color:var(--bf-blue) }
+        #buffet-addon .bf-disabled{ opacity:.55;pointer-events:none }
+        #buffet-addon .bf-summary ul{list-style:none;margin:0;padding:0}
+        #buffet-addon .bf-summary li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--bf-border)}
+      </style>
+
+      <header class="bf-card" style="margin:0 0 12px; z-index: 0;">
+        <div class="bf-badge">Add-ons</div>
+        <h2 id="bf-title" style="margin:.3em 0">Buffet Menu & Pricing</h2>
+        <p class="muted">Pick a buffet tier, choose dishes (limits per tier enforced), and add optional live stations.</p>
+      </header>
+
+      <div class="bf-grid">
+        <!-- LEFT: controls + menu -->
+        <div style="display:grid;gap:14px;min-width:0">
+          <section class="bf-card">
+            <div class="bf-controls">
+              <div class="bf-pill">Guests <input id="bf-guests" type="number" min="10" step="5" value="40" style="width:90px;border:1px solid #e5e7eb;border-radius:10px;padding:6px 8px"></div>
+              <div class="bf-pill">Preset
+                <select id="bf-preset" class="bf-btn"><option value="">None</option><option value="thaiClassic">Thai Classic</option><option value="western">Western</option><option value="vegetarian">Vegetarian</option></select>
+                <button id="bf-apply-preset" class="bf-btn">Apply</button>
+              </div>
+              <div class="bf-row" style="margin-left:auto">
+                <button id="bf-expand" class="bf-btn">Expand all</button>
+                <button id="bf-collapse" class="bf-btn">Collapse all</button>
+                <button id="bf-reset" class="bf-btn">Reset</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="bf-card">
+            <h3 style="margin:0 0 8px">Buffet Tier</h3>
+            <div class="bf-tiers" role="radiogroup" aria-label="Buffet tier">
+              <div class="bf-tier"><input type="radio" name="bf-tier" id="tier-basic" value="basic" checked><label for="tier-basic">Basic — THB 450/guest <small>1 salad • 2 mains • 2 sides • 1 dessert</small></label></div>
+              <div class="bf-tier"><input type="radio" name="bf-tier" id="tier-premium" value="premium"><label for="tier-premium">Premium — THB 650/guest <small>2 salads • 3 mains • 2 sides • 2 desserts</small></label></div>
+              <div class="bf-tier"><input type="radio" name="bf-tier" id="tier-deluxe" value="deluxe"><label for="tier-deluxe">Deluxe — THB 850/guest <small>3 salads • 4 mains • 3 sides • 3 desserts</small></label></div>
+            </div>
+          </section>
+
+          <section id="bf-categories" style="display:grid;gap:12px"></section>
+
+          <section class="bf-card">
+            <div class="bf-row" style="justify-content:space-between">
+              <h3 style="margin:0">Live Stations & Extras</h3><span class="bf-badge">Optional</span>
+            </div>
+            <div class="bf-items" id="bf-extras"></div>
+          </section>
+        </div>
+
+        <!-- RIGHT: summary -->
+        <aside class="bf-sticky">
+          <section class="bf-card">
+            <div class="bf-row" style="justify-content:space-between">
+              <h3 style="margin:0">Buffet Summary</h3>
+              <span id="bf-tier-label" class="bf-badge">Basic</span>
+            </div>
+            <ul class="bf-summary" id="bf-summary-list" style="margin-top:8px"></ul>
+            <div style="border-top:1px solid #e5e7eb;margin:12px 0;padding-top:10px">
+              <div class="bf-row" style="justify-content:space-between;font-weight:800">
+                <span>Total (THB)</span><span id="bf-total">—</span>
+              </div>
+              <div class="muted" id="bf-total-note" style="font-size:12px"></div>
+            </div>
+            <button id="bf-add" class="bf-btn bf-btn--primary" style="width:100%">Add buffet to quote</button>
+            <input type="hidden" id="buffetSelectionInput" name="buffet_selection">
+            <input type="hidden" id="buffetTotalTHB" name="buffet_total_thb">
+          </section>
+        </aside>
+      </div>
+
+      <script>
+      (function(){
+        const TIER={basic:{price:450,limits:{salad:1,main:2,side:2,dessert:1}},premium:{price:650,limits:{salad:2,main:3,side:2,dessert:2}},deluxe:{price:850,limits:{salad:3,main:4,side:3,dessert:3}}};
+        const MENU=[{id:'sl-green',name:'Green Papaya Salad',cat:'salad',tier:'basic',tags:['🌶','GF'],desc:'Som tam, peanuts, lime'},{id:'sl-caesar',name:'Caesar Salad',cat:'salad',tier:'basic',tags:[''],desc:'Romaine, parmesan, croutons'},{id:'sl-yaam',name:'Thai Glass Noodle',cat:'salad',tier:'premium',tags:['GF'],desc:'Prawn, lime, herbs'},{id:'sl-cap',name:'Caprese',cat:'salad',tier:'deluxe',tags:['V','GF'],desc:'Tomato, basil, mozzarella'},{id:'mn-padkrapao',name:'Pad Kra Pao (Chicken)',cat:'main',tier:'basic',tags:['🌶'],desc:'Holy basil, chili, jasmine rice'},{id:'mn-bbq',name:'BBQ Chicken',cat:'main',tier:'basic',tags:['GF'],desc:'Smoky, herb glaze'},{id:'mn-panang',name:'Panang Curry (Beef)',cat:'main',tier:'premium',tags:['🌶','GF'],desc:'Rich coconut curry'},{id:'mn-pasta',name:'Penne Alfredo',cat:'main',tier:'premium',tags:['V'],desc:'Cream sauce, parmesan'},{id:'mn-salmon',name:'Grilled Salmon',cat:'main',tier:'deluxe',tags:['GF'],desc:'Lemon butter'},{id:'mn-ratat',name:'Ratatouille',cat:'main',tier:'deluxe',tags:['VG','GF'],desc:'Provencal vegetables'},{id:'sd-rice',name:'Steamed Jasmine Rice',cat:'side',tier:'basic',tags:['VG','GF'],desc:'Fragrant Thai rice'},{id:'sd-vegs',name:'Stir-fried Vegetables',cat:'side',tier:'basic',tags:['VG','GF'],desc:'Garlic & soy'},{id:'sd-mash',name:'Creamy Mashed Potatoes',cat:'side',tier:'premium',tags:['V'],desc:'Butter & cream'},{id:'sd-quinoa',name:'Herbed Quinoa',cat:'side',tier:'deluxe',tags:['VG','GF'],desc:'Lemon zest, parsley'},{id:'ds-fruit',name:'Seasonal Fruit',cat:'dessert',tier:'basic',tags:['VG','GF'],desc:'Local selection'},{id:'ds-brown',name:'Chocolate Brownies',cat:'dessert',tier:'basic',tags:['V'],desc:'Dark cocoa'},{id:'ds-mango',name:'Mango Sticky Rice',cat:'dessert',tier:'premium',tags:['V','GF'],desc:'Coconut sauce'},{id:'ds-tiram',name:'Tiramisu Cups',cat:'dessert',tier:'deluxe',tags:['V'],desc:'Coffee, mascarpone'}];
+        const EXTRAS=[{id:'ex-bbqstation',name:'BBQ Grill Station',type:'perGuest',price:120,desc:'Chef-manned live grilling'},{id:'ex-carving',name:'Carving Station',type:'perGuest',price:150,desc:'Roast with jus & sides'},{id:'ex-bev',name:'Beverage Package',type:'perGuest',price:80,desc:'Soft drinks & water'},{id:'ex-coffee',name:'Coffee & Tea Service',type:'flat',price:2500,desc:'2 urns coffee + tea + condiments'}];
+        const CATS=[{key:'salad',label:'Salads'},{key:'main',label:'Mains'},{key:'side',label:'Sides'},{key:'dessert',label:'Desserts'}];
+        const PRESETS={thaiClassic:['sl-green','mn-padkrapao','mn-panang','sd-rice','sd-vegs','ds-mango','ds-fruit'],western:['sl-caesar','mn-bbq','mn-pasta','mn-ratat','sd-mash','ds-brown','ds-tiram'],vegetarian:['sl-cap','mn-pasta','mn-ratat','sd-vegs','sd-quinoa','ds-fruit','ds-brown']};
+
+        const $=s=>document.querySelector(s);
+        const catsEl=$('#bf-categories'), extrasEl=$('#bf-extras'), totalEl=$('#bf-total'), totalNoteEl=$('#bf-total-note'), tierLabel=$('#bf-tier-label'), summaryList=$('#bf-summary-list'), inputHidden=$('#buffetSelectionInput'), inputTotal=$('#buffetTotalTHB');
+
+        const state={ tier:'basic', guests:40, selected:new Set(), extras:new Set() };
+
+        // Build cats
+        CATS.forEach(cat=>{
+          const d=document.createElement('details'); d.className='bf-cat'; d.id=`cat-${cat.key}`; d.open=true;
+          const s=document.createElement('summary'); s.innerHTML=`<strong>${cat.label}</strong><span class="bf-badge" id="lim-${cat.key}">0/0 selected</span>`; d.appendChild(s);
+          const grid=document.createElement('div'); grid.className='bf-items';
+          MENU.filter(m=>m.cat===cat.key).forEach(item=>{
+            const label=document.createElement('label'); label.className='bf-item'; label.dataset.id=item.id; label.dataset.tier=item.tier; label.dataset.cat=item.cat;
+            const row=document.createElement('div'); row.className='bf-row';
+            const cb=document.createElement('input'); cb.type='checkbox'; cb.value=item.id; cb.addEventListener('change',onToggleItem);
+            const h=document.createElement('h4'); h.textContent=item.name;
+            const chip=document.createElement('span'); chip.className='bf-badge'; chip.textContent=(item.tags||[]).filter(Boolean).join(' • ')||'—';
+            row.append(cb,h,chip);
+            const p=document.createElement('p'); p.className='muted'; p.textContent=item.desc;
+            label.append(row,p); grid.append(label);
+          });
+          d.append(grid); catsEl.append(d);
+        });
+        // Build extras
+        EXTRAS.forEach(ex=>{
+          const lab=document.createElement('label'); lab.className='bf-item'; lab.dataset.id=ex.id;
+          const row=document.createElement('div'); row.className='bf-row';
+          const cb=document.createElement('input'); cb.type='checkbox'; cb.value=ex.id; cb.addEventListener('change',onToggleExtra);
+          const h=document.createElement('h4'); h.textContent=ex.name;
+          const chip=document.createElement('span'); chip.className='bf-badge'; chip.textContent=(ex.type==='perGuest'?`THB ${ex.price}/guest`:`THB ${ex.price} flat`);
+          const p=document.createElement('p'); p.className='muted'; p.textContent=ex.desc;
+          row.append(cb,h,chip); lab.append(row,p); extrasEl.append(lab);
+        });
+
+        // Controls
+        $('#bf-guests').addEventListener('change',e=>{const v=Math.max(10,+e.target.value||40); e.target.value=v; state.guests=v; recalc();});
+        document.querySelectorAll('input[name="bf-tier"]').forEach(r=> r.addEventListener('change',()=>{state.tier=document.querySelector('input[name="bf-tier"]:checked').value; enforceTier(); recalc();}));
+        $('#bf-expand').onclick=()=>document.querySelectorAll('#bf-categories details').forEach(d=>d.open=true);
+        $('#bf-collapse').onclick=()=>document.querySelectorAll('#bf-categories details').forEach(d=>d.open=false);
+        $('#bf-reset').onclick=resetAll;
+        $('#bf-apply-preset').onclick=()=>{const key=$('#bf-preset').value; if(!key)return; resetAll(false); (PRESETS[key]||[]).forEach(id=>{const inp=catsEl.querySelector(`.bf-item[data-id="${id}"] input`); if(inp&&!inp.disabled){inp.checked=true; state.selected.add(id);}}); recalc();};
+        $('#bf-add').onclick=()=>{const payload=getPayload(); inputHidden.value=JSON.stringify(payload); inputTotal.value=payload.totals.totalTHB; document.dispatchEvent(new CustomEvent('buffet:add',{detail:payload})); document.getElementById('addon-buffet').open=false;};
+
+        function onToggleItem(e){ const id=e.target.value; e.target.checked?state.selected.add(id):state.selected.delete(id); recalc(); }
+        function onToggleExtra(e){ const id=e.target.value; e.target.checked?state.extras.add(id):state.extras.delete(id); recalc(); }
+
+        function enforceTier(){
+          const ord={basic:0,premium:1,deluxe:2};
+          catsEl.querySelectorAll('.bf-item').forEach(card=>{
+            const allow=ord[card.dataset.tier]<=ord[state.tier];
+            const cb=card.querySelector('input'); cb.disabled=!allow; card.classList.toggle('bf-disabled',!allow);
+            if(!allow && cb.checked){ cb.checked=false; state.selected.delete(card.dataset.id); }
+          });
+          enforceLimits();
+          tierLabel.textContent=cap(state.tier);
+        }
+        function enforceLimits(){
+          const lim=TIER[state.tier].limits, counts={salad:0,main:0,side:0,dessert:0};
+          state.selected.forEach(id=>{const el=catsEl.querySelector(`.bf-item[data-id="${id}"]`); if(el) counts[el.dataset.cat]++;});
+          Object.keys(counts).forEach(cat=>{
+            const L=lim[cat]||0;
+            catsEl.querySelectorAll(`.bf-item[data-cat="${cat}"]`).forEach(card=>{
+              const cb=card.querySelector('input');
+              if(!cb.checked){ const dis = cb.disabled || counts[cat]>=L; cb.disabled=dis; card.classList.toggle('bf-disabled',dis); }
+            });
+            const b=document.getElementById(`lim-${cat}`); if(b) b.textContent=`${counts[cat]}/${L} selected`;
+          });
+        }
+        function recalc(){
+          enforceLimits();
+          const guests=state.guests, tier=state.tier, ppg=TIER[tier].price;
+          let perGuestExtra=0, flatExtra=0;
+          const extrasPicked=EXTRAS.filter(e=>state.extras.has(e.id));
+          extrasPicked.forEach(e=> e.type==='perGuest'? perGuestExtra+=e.price : flatExtra+=e.price);
+          const subtotal=guests*(ppg+perGuestExtra), total=subtotal+flatExtra;
+
+          summaryList.innerHTML='';
+          summaryList.appendChild(li('Guests',guests));
+          summaryList.appendChild(li('Tier',`${cap(tier)} — THB ${ppg}/guest`));
+          ['salad','main','side','dessert'].forEach(cat=>{
+            const items=MENU.filter(m=>m.cat===cat && state.selected.has(m.id)).map(m=>m.name);
+            if(items.length) summaryList.appendChild(li(cap(cat)+'s',items.join(', ')));
+          });
+          if(extrasPicked.length){ summaryList.appendChild(li('Extras', extrasPicked.map(e=>`${e.name} (${e.type==='perGuest'? 'THB '+e.price+'/guest' : 'THB '+e.price+' flat'})`).join(', '))); }
+
+          totalEl.textContent = fmt(total);
+          totalNoteEl.textContent = `= ${fmt(guests)} guests × ${fmt(ppg+perGuestExtra)}${flatExtra? ' + '+fmt(flatExtra)+' flat':''}`;
+
+          const payload=getPayload(total);
+          inputHidden.value=JSON.stringify(payload); inputTotal.value=payload.totals.totalTHB;
+
+          // Update collapsed summary chips
+          const badge=document.getElementById('bf-summary-badge');
+          const text=document.getElementById('bf-summary-text');
+          const dishCount=state.selected.size, exCount=state.extras.size;
+          badge.textContent = `${cap(tier)} • ${guests} guests`;
+          text.textContent = (dishCount? `${dishCount} dishes`:'No dishes') + (exCount? ` + ${exCount} extras`:'') + ` — ${fmt(total)}`;
+        }
+        function li(a,b){const el=document.createElement('li'); el.innerHTML=`<span>${a}</span><span style="margin-left:auto;color:#475569">${b}</span>`; return el;}
+        function cap(s){ return s[0].toUpperCase()+s.slice(1); }
+        function fmt(n){ return 'THB '+Math.round(n).toLocaleString(); }
+
+        function getPayload(totalOverride){
+          const guests=state.guests, tier=state.tier, limits=TIER[tier].limits;
+          const dishes=['salad','main','side','dessert'].map(cat=>({category:cat,limit:limits[cat]||0,selected:MENU.filter(m=>m.cat===cat && state.selected.has(m.id)).map(m=>({id:m.id,name:m.name}))}));
+          const extras=EXTRAS.filter(e=>state.extras.has(e.id)).map(e=>({id:e.id,name:e.name,type:e.type,price:e.price}));
+          const perGuestExtra=extras.filter(e=>e.type==='perGuest').reduce((a,b)=>a+b.price,0);
+          const flatExtra=extras.filter(e=>e.type==='flat').reduce((a,b)=>a+b.price,0);
+          const pricePerGuest=TIER[tier].price+perGuestExtra;
+          const subtotal=guests*pricePerGuest;
+          const total=(typeof totalOverride==='number'? totalOverride : subtotal+flatExtra);
+          return { guests, tier, limits, dishes, extras, totals:{pricePerGuest, buffetSubtotalTHB:subtotal, flatExtrasTHB:flatExtra, totalTHB:Math.round(total)} };
+        }
+        function resetAll(clearTier=true){
+          state.selected.clear(); catsEl.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.checked=false);
+          state.extras.clear(); extrasEl.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.checked=false);
+          if(clearTier){ state.tier=document.querySelector('input[name=\"bf-tier\"]:checked').value||'basic'; }
+          enforceTier(); recalc();
+        }
+
+        enforceTier(); recalc();
+      })();
+      </script>
+    </section>
+    <!-- END: Buffet selector -->
+  </details>
+</section>
+
+    
+
+    <!-- STEP 3 -->
+    <section class="card" id="step3">
+      <h2 style="margin:0 0 6px">3) Add-ons (optional)</h2>
+
+      <div class="toggle" data-key="meal">
+        <div>
+          <strong>Meal Vouchers</strong>
+          <div class="hint">Select value per person</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="mealVal" style="width:140px">
+            <option value="150">THB 150</option>
+            <option value="250">THB 250</option>
+          </select>
+          <div class="switch" role="switch" aria-checked="false" tabindex="0"></div>
+        </div>
+      </div>
+
+      <div class="toggle" data-key="cabanas" style="margin-top:10px">
+        <div>
+          <strong>Cabanas</strong>
+          <div class="hint">Private shaded cabanas</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="cabanas" type="number" min="0" value="0" style="width:90px" />
+          <div class="switch" role="switch" aria-checked="false" tabindex="0"></div>
+        </div>
+      </div>
+
+      <div class="toggle" data-key="meeting" style="margin-top:10px">
+        <div>
+          <strong>Meeting Room</strong>
+          <div class="hint">Hours of meeting usage</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="meeting" type="number" min="0" value="0" style="width:90px" />
+          <div class="switch" role="switch" aria-checked="false" tabindex="0"></div>
+        </div>
+      </div>
+
+      <div class="toggle" data-key="transfer" style="margin-top:10px">
+        <div>
+          <strong>Coach Transfers</strong>
+          <div class="hint">Bangkok ⇄ Aquaverse</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="transferVal" style="width:150px">
+            <option value="3500">1 coach</option>
+            <option value="7000">2 coaches</option>
+            <option value="10500">3 coaches</option>
+          </select>
+          <div class="switch" role="switch" aria-checked="false" tabindex="0"></div>
+        </div>
+      </div>
+
+      <div class="toggle" data-key="photo" style="margin-top:10px">
+        <div>
+          <strong>Event Photographer</strong>
+          <div class="hint">Half / Full day</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="photoVal" style="width:140px">
+            <option value="6000">Half day</option>
+            <option value="10000">Full day</option>
+          </select>
+          <div class="switch" role="switch" aria-checked="false" tabindex="0"></div>
+        </div>
+      </div>
+
+      <div class="toggle" data-key="insure" style="margin-top:10px">
+        <div>
+          <strong>Extended Insurance</strong>
+          <div class="hint">Additional coverage</div>
+        </div>
+        <div class="switch" role="switch" aria-checked="false" tabindex="0"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn-primary" id="updateQuote">Update Quote</button>
+        <button class="btn" id="saveDraft">Save Draft</button>
+        <button class="btn" id="clearDraft">Clear</button>
+      </div>
+      <p class="hint" style="margin-top:6px">Tip: toggle add-ons on/off using the switches; values are remembered.</p>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="card" id="step4">
+      <h2 style="margin:0 0 6px">4) Submit RFP</h2>
+      <form id="rfp" novalidate>
+        <div class="rows">
+          <div><label for="cname">Company / School</label><input id="cname" required /></div>
+          <div><label for="pname">Contact Name</label><input id="pname" required /></div>
+          <div><label for="pemail">Email</label><input id="pemail" type="email" required /></div>
+        </div>
+        <div class="rows">
+          <div><label for="pphone">Phone</label><input id="pphone" type="tel" placeholder="+66 ..." /></div>
+          <div><label for="pcountry">Country</label><input id="pcountry" placeholder="Thailand" /></div>
+          <div><label for="plang">Language</label><select id="plang"><option>English</option><option>Thai</option></select></div>
+        </div>
+        <div class="rows-2">
+          <div><label for="budget">Budget Range (THB)</label><input id="budget" placeholder="e.g., 200,000 – 500,000" /></div>
+          <div><label for="invoice">Invoice Entity / VAT ID</label><input id="invoice" placeholder="Entity; VAT#" /></div>
+        </div>
+        <div style="margin-top:8px">
+          <label for="notes">Notes</label>
+          <textarea id="notes" placeholder="Dietary needs, AV, accessibility, brand rules, etc."></textarea>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px">
+          <input id="agree" type="checkbox" /> I agree to be contacted about this request
+        </label>
+        <input type="text" id="honeypot" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn-primary" type="submit">Submit RFP</button>
+          <button class="btn" type="button" id="draftEmail">Draft Email</button>
+          <button class="btn" type="button" id="downloadJSON">Download JSON</button>
+        </div>
+        <div id="rfpMsg" class="badge" style="margin-top:10px;display:none" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Info blocks -->
+    <section class="grid-3">
+      <div class="card">
+        <h3 style="margin:0 0 6px">Venue Highlights</h3>
+        <ul style="padding-left:18px;margin:8px 0">
+          <li>Water attractions + shaded event lawns</li>
+          <li>Dedicated coach parking & group gates</li>
+          <li>Private cabanas & VIP hosting</li>
+          <li>On-site first aid & lifeguards</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Logistics</h3>
+        <ul style="padding-left:18px;margin:8px 0">
+          <li>Group check-in lanes (barcode / RFID)</li>
+          <li>Lockers across zones; bag checks at entry</li>
+          <li>Prayer rooms & accessibility support</li>
+          <li>Wayfinding in EN / TH / 中文 on request</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Sample Itinerary</h3>
+        <ol style="padding-left:18px;margin:8px 0">
+          <li>10:00 — Arrival & welcome</li>
+          <li>10:30 — Attractions & free time</li>
+          <li>12:30 — Lunch (vouchers / buffet)</li>
+          <li>14:00 — Team activity / photos</li>
+          <li>16:30 — Wrap-up & departure</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT: Sticky Quote -->
+  <aside class="sticky" aria-label="Quote summary">
+    <div class="card" id="quoteCard">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <strong>Quote Summary</strong>
+        <div class="badge">Ref: <span id="qRef">—</span></div>
+      </div>
+      <table style="margin-top:8px">
+        <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+        <tbody id="qLines"></tbody>
+        <tfoot>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Subtotal</td><td id="qSub">—</td></tr>
+          <tr><td colspan="3" style="text-align:right">Discount</td><td id="qDisc">—</td></tr>
+          <tr><td colspan="3" style="text-align:right">VAT 7%</td><td id="qVat">—</td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:800">Total</td><td id="qTotal">—</td></tr>
+          <tr><td colspan="3" style="text-align:right" class="muted">Per person (est.)</td><td id="qPP">—</td></tr>
+        </tfoot>
+      </table>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn" id="copyQuote">Copy</button>
+        <button class="btn" id="downloadQuote">Download (.html)</button>
+        <button class="btn" id="printQuote">Print</button>
+      </div>
+      <p class="hint" style="margin-top:10px">Indicative pricing; subject to availability & contract.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="container" style="padding:20px 0;display:flex;justify-content:space-between;align-items:center">
+    <div class="muted" style="font-size:12px">© <span id="year"></span> Columbia Pictures Aquaverse.</div>
+    <div style="display:flex;gap:10px;font-size:12px" class="muted"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // --- Stepper active state (cosmetic) ---
+  function setStep(n){
+    document.querySelectorAll('.stepper .step').forEach((el,i)=>el.dataset.active = (i===n? 'true':'false'));
+  }
+
+  // --- Capacity (simple: blackout/limited demo) ---
+  const capHint = document.getElementById('capHint');
+  const BLACKOUTS = new Set(), LIMITED = new Set();
+  (()=>{
+    const t=new Date();
+    BLACKOUTS.add(toYMD(new Date(t.getFullYear(),t.getMonth(),t.getDate()+10)));
+    LIMITED.add(toYMD(new Date(t.getFullYear(),t.getMonth(),t.getDate()+11)));
+  })();
+  const eventDate = document.getElementById('eventDate');
+  // min date = +7d for logistics
+  const min = new Date(); min.setDate(min.getDate()+7); eventDate.min = toYMD(min);
+  function toYMD(d){ return d.toISOString().slice(0,10); }
+  function capacityState(ymd){
+    if(!ymd) return ['Select a date','#94a3b8'];
+    if(BLACKOUTS.has(ymd)) return ['Blackout','var(--red)'];
+    if(LIMITED.has(ymd)) return ['Limited','var(--amber)'];
+    return ['Good','var(--green)'];
+  }
+  function updateCap(){
+    const [label,color] = capacityState(eventDate.value);
+    capHint.innerHTML = `Capacity: <strong style="color:${color}">${label}</strong>`;
+  }
+  eventDate.addEventListener('input', ()=>{ updateCap(); setStep(1); });
+
+  // --- Radio cards selection style ---
+  const pkgGroup = document.getElementById('pkgGroup');
+  function markPkg(){
+    pkgGroup.querySelectorAll('.rc').forEach(card=>{
+      card.dataset.selected = card.querySelector('input').checked ? 'true' : 'false';
+    });
+  }
+  pkgGroup.addEventListener('change', ()=>{ markPkg(); setStep(2); update(); });
+  markPkg();
+
+  // --- Switch toggles ---
+  document.querySelectorAll('.toggle .switch').forEach(sw=>{
+    sw.addEventListener('click', ()=>{ sw.dataset.on = sw.dataset.on==='true' ? 'false' : 'true'; update(); });
+    sw.addEventListener('keydown', (e)=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); sw.click(); } });
+  });
+
+  // --- Pricing ---
+  const refs = {
+    adults: document.getElementById('adults'),
+    children: document.getElementById('children'),
+    arrival: document.getElementById('arrival'),
+    tz: document.getElementById('timezone'),
+    pkg: ()=> (pkgGroup.querySelector('input[name="pkg"]:checked')?.value || 'day'),
+    mealOn: ()=> document.querySelector('.toggle[data-key="meal"] .switch').dataset.on==='true',
+    mealVal: ()=> +document.getElementById('mealVal').value,
+    cabanasOn: ()=> document.querySelector('.toggle[data-key="cabanas"] .switch').dataset.on==='true',
+    cabanas: ()=> +document.getElementById('cabanas').value||0,
+    meetingOn: ()=> document.querySelector('.toggle[data-key="meeting"] .switch').dataset.on==='true',
+    meeting: ()=> +document.getElementById('meeting').value||0,
+    transferOn: ()=> document.querySelector('.toggle[data-key="transfer"] .switch').dataset.on==='true',
+    transferVal: ()=> +document.getElementById('transferVal').value||0,
+    photoOn: ()=> document.querySelector('.toggle[data-key="photo"] .switch').dataset.on==='true',
+    photoVal: ()=> +document.getElementById('photoVal').value||0,
+    insureOn: ()=> document.querySelector('.toggle[data-key="insure"] .switch').dataset.on==='true'
+  };
+
+  const PRICES = {
+    base:{ day:{adult:990, child:690}, vip:{adult:1690, child:1290}, after:{adult:1200, child:900}, school:{adult:650, child:450} },
+    cabana: 1800, meetingPerHour: 2500, vat: 0.07,
+    tiers:[{min:500,pct:.15},{min:250,pct:.10},{min:100,pct:.05}]
+  };
+  const q = {
+    lines: document.getElementById('qLines'),
+    sub: document.getElementById('qSub'),
+    disc: document.getElementById('qDisc'),
+    vat: document.getElementById('qVat'),
+    total: document.getElementById('qTotal'),
+    pp: document.getElementById('qPP'),
+    ref: document.getElementById('qRef')
+  };
+  function currency(x){ return new Intl.NumberFormat(undefined,{style:'currency',currency:'THB',maximumFractionDigits:0}).format(x); }
+
+  function calc(){
+    const a=+refs.adults.value||0, c=+refs.children.value||0, n=a+c;
+    if(!n){ q.lines.innerHTML=''; q.sub.textContent=q.disc.textContent=q.vat.textContent=q.total.textContent=q.pp.textContent='—'; q.ref.textContent='—'; return {total:0,n:0,ref:'—'}; }
+
+    const pkg=refs.pkg(), base=PRICES.base[pkg];
+    const L=[];
+    const baseTot=a*base.adult + c*base.child; L.push(['Admission ('+pkg+')', n, '—', baseTot]);
+
+    if(refs.mealOn()){ const pp=refs.mealVal(); L.push(['Meal vouchers', n, currency(pp), n*pp]); }
+    if(refs.cabanasOn() && refs.cabanas()>0){ L.push(['Cabanas', refs.cabanas(), currency(PRICES.cabana), refs.cabanas()*PRICES.cabana]); }
+    if(refs.meetingOn() && refs.meeting()>0){ L.push(['Meeting room (hrs)', refs.meeting(), currency(PRICES.meetingPerHour), refs.meeting()*PRICES.meetingPerHour]); }
+    if(refs.transferOn() && refs.transferVal()>0){ L.push(['Coach transfer', 1, currency(refs.transferVal()), refs.transferVal()]); }
+    if(refs.photoOn() && refs.photoVal()>0){ L.push(['Photographer', 1, currency(refs.photoVal()), refs.photoVal()]); }
+    if(refs.insureOn()){ L.push(['Insurance (extended)', 1, '—', 2000]); }
+
+    let subtotal=L.reduce((s,[, , ,t])=>s+t,0);
+
+    // Discounts
+    let disc=0; for(const t of PRICES.tiers){ if(n>=t.min){ disc=Math.max(disc, subtotal*t.pct); break; } }
+    // Soft incentive on Limited days
+    if(capacityState(eventDate.value)[0]==='Limited'){ disc += 1000; }
+    const vat=(subtotal-disc)*PRICES.vat;
+    const total=Math.max(0, subtotal-disc+vat);
+
+    // Render
+    q.lines.innerHTML = L.map(([name,qty,unit,tot])=>`<tr><td>${name}</td><td>${qty}</td><td>${typeof unit==='string'?unit:currency(unit)}</td><td>${currency(tot)}</td></tr>`).join('');
+    q.sub.textContent=currency(subtotal);
+    q.disc.textContent='− '+currency(disc);
+    q.vat.textContent=currency(vat);
+    q.total.textContent=currency(total);
+    q.pp.textContent=currency(total/Math.max(1,n));
+    const ref='CQ-'+Math.random().toString(36).slice(2,7).toUpperCase(); q.ref.textContent=ref;
+
+    return {total,n,ref,lines:L};
+  }
+
+  function update(){ calc(); saveDraft(); }
+  function onAnyChange(){ update(); }
+  document.querySelectorAll('input,select').forEach(el=> el.addEventListener('input', onAnyChange));
+  document.getElementById('updateQuote').addEventListener('click', e=>{ e.preventDefault(); update(); });
+  updateCap();
+  update();
+
+  // Save/Load draft (builder)
+  function saveDraft(){
+    const data = {
+      date:eventDate.value, arrival:document.getElementById('arrival').value, tz:document.getElementById('timezone').value,
+      pkg:refs.pkg(), adults:refs.adults.value, children:refs.children.value,
+      toggles:{
+        meal:refs.mealOn(), cabanas:refs.cabanasOn(), meeting:refs.meetingOn(), transfer:refs.transferOn(), photo:refs.photoOn(), insure:refs.insureOn()
+      },
+      values:{
+        mealVal:refs.mealVal(), cabanas:refs.cabanas(), meeting:refs.meeting(), transferVal:refs.transferVal(), photoVal:refs.photoVal()
+      }
+    };
+    localStorage.setItem('corp_v3', JSON.stringify(data));
+  }
+  (function loadDraft(){
+    try{
+      const raw = localStorage.getItem('corp_v3'); if(!raw) return;
+      const d = JSON.parse(raw);
+      eventDate.value=d.date||eventDate.value; document.getElementById('arrival').value=d.arrival||'10:00'; document.getElementById('timezone').value=d.tz||'';
+      // package
+      const p = d.pkg || 'day'; const input = pkgGroup.querySelector(`input[value="${p}"]`); if(input){ input.checked=true; markPkg(); }
+      // headcount
+      document.getElementById('adults').value = d.adults || 0;
+      document.getElementById('children').value = d.children || 0;
+      // toggles
+      if(d.toggles){ for(const k in d.toggles){ const sw = document.querySelector(`.toggle[data-key="${k}"] .switch`); if(sw) sw.dataset.on = d.toggles[k] ? 'true' : 'false'; } }
+      if(d.values){
+        document.getElementById('mealVal').value = d.values.mealVal || 150;
+        document.getElementById('cabanas').value = d.values.cabanas || 0;
+        document.getElementById('meeting').value = d.values.meeting || 0;
+        document.getElementById('transferVal').value = d.values.transferVal || 0;
+        document.getElementById('photoVal').value = d.values.photoVal || 0;
+      }
+      updateCap(); update();
+    }catch{}
+  })();
+  document.getElementById('saveDraft').addEventListener('click', e=>{ e.preventDefault(); saveDraft(); toast('Draft saved'); });
+  document.getElementById('clearDraft').addEventListener('click', e=>{ e.preventDefault(); localStorage.removeItem('corp_v3'); toast('Draft cleared'); });
+
+  // Quote exports
+  document.getElementById('downloadQuote').addEventListener('click', ()=>{
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Aquaverse Quote</title>
+      <style>body{font-family:system-ui,Segoe UI,Arial;padding:24px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #e5e7eb;padding:6px}thead th{background:#f8fafc}</style></head><body>
+      <h1>Aquaverse — Corporate Quote</h1>
+      <p><strong>Reference:</strong> ${q.ref.textContent}<br><strong>Date:</strong> ${eventDate.value||'TBD'}<br><strong>Headcount:</strong> ${(+refs.adults.value||0)+(+refs.children.value||0)}</p>
+      <table><thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead><tbody>${q.lines.innerHTML}</tbody>
+      <tfoot><tr><td colspan="3" style="text-align:right;font-weight:700">Subtotal</td><td>${q.sub.textContent}</td></tr>
+      <tr><td colspan="3" style="text-align:right">Discount</td><td>${q.disc.textContent}</td></tr>
+      <tr><td colspan="3" style="text-align:right">VAT 7%</td><td>${q.vat.textContent}</td></tr>
+      <tr><td colspan="3" style="text-align:right;font-weight:800">Total</td><td>${q.total.textContent}</td></tr></tfoot></table>
+      </body></html>`;
+    const blob = new Blob([html],{type:'text/html'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='aquaverse_quote.html'; a.click(); URL.revokeObjectURL(url);
+  });
+  document.getElementById('copyQuote').addEventListener('click', ()=>{
+    const txt = `Aquaverse Quote ${q.ref.textContent}\nDate: ${eventDate.value||'TBD'}\nTotal: ${q.total.textContent}\nPer Person: ${q.pp.textContent}`;
+    navigator.clipboard.writeText(txt).then(()=>toast('Quote copied'));
+  });
+  document.getElementById('printQuote').addEventListener('click', ()=>{ window.print(); });
+
+  // RFP submit (with graceful fallback)
+  const rfp = document.getElementById('rfp'); const rfpMsg=document.getElementById('rfpMsg');
+  function rfpJSON(){
+    return {
+      created_at:new Date().toISOString(),
+      date:eventDate.value, arrival:document.getElementById('arrival').value, timezone:document.getElementById('timezone').value,
+      pkg:refs.pkg(), adults:refs.adults.value, children:refs.children.value,
+      add_ons:{
+        meal:refs.mealOn()?refs.mealVal():0,
+        cabanas:refs.cabanasOn()?refs.cabanas():0,
+        meeting:refs.meetingOn()?refs.meeting():0,
+        transfer:refs.transferOn()?refs.transferVal():0,
+        photo:refs.photoOn()?refs.photoVal():0,
+        insure:refs.insureOn()
+      },
+      quote:{ref:q.ref.textContent, total:q.total.textContent, per_person:q.pp.textContent, subtotal:q.sub.textContent, discount:q.disc.textContent, vat:q.vat.textContent},
+      company:document.getElementById('cname').value.trim(),
+      name:document.getElementById('pname').value.trim(),
+      email:document.getElementById('pemail').value.trim(),
+      phone:document.getElementById('pphone').value.trim(),
+      country:document.getElementById('pcountry').value.trim(),
+      lang:document.getElementById('plang').value,
+      budget:document.getElementById('budget').value.trim(),
+      invoice:document.getElementById('invoice').value.trim(),
+      notes:document.getElementById('notes').value.trim(),
+      agree:document.getElementById('agree').checked
+    };
+  }
+  rfp.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    if(document.getElementById('honeypot').value){ return; }
+    const d = rfpJSON();
+    if(!d.company || !d.name || !/.+@.+\..+/.test(d.email) || !d.agree){ flash('Please complete required fields & consent.'); return; }
+    try{
+      const res = await fetch('/api/corporate-rfp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+      if(res.ok){ flash('Thanks! Your request was submitted. Ref: '+d.quote.ref); rfp.reset(); return; }
+      throw new Error('no backend');
+    }catch{
+      draftEmail(); downloadJSON(); flash('Drafted an email & downloaded your RFP JSON.');
+    }
+  });
+  document.getElementById('draftEmail').addEventListener('click', draftEmail);
+  document.getElementById('downloadJSON').addEventListener('click', downloadJSON);
+  function draftEmail(){
+    const d = rfpJSON();
+    const body = encodeURIComponent(
+`Company/School: ${d.company}
+Contact: ${d.name} <${d.email}> (${d.phone})
+Country: ${d.country} | Language: ${d.lang}
+Event Date: ${d.date||'(TBD)'} @ ${d.arrival||'—'} (${d.timezone||'—'})
+Headcount: ${d.adults||0} adults, ${d.children||0} children
+Budget: ${d.budget||'(n/a)'}
+Invoice: ${d.invoice||'(n/a)'}
+Quote Ref: ${d.quote.ref}
+Total: ${d.quote.total} | Per Person: ${d.quote.per_person}
+
+Notes:
+${d.notes||''}`);
+    location.href=`mailto:corporate@aquaverse.com?subject=${encodeURIComponent('Corporate Booking RFP '+(d.quote.ref||''))}&body=${body}`;
+  }
+  function downloadJSON(){ const blob=new Blob([JSON.stringify(rfpJSON(),null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='aquaverse_rfp.json'; a.click(); URL.revokeObjectURL(url); }
+
+  // Small helpers
+  function flash(msg){ rfpMsg.style.display='inline-flex'; rfpMsg.textContent=msg; setTimeout(()=>rfpMsg.style.display='none', 3200); }
+  let toastEl; function toast(msg){ if(!toastEl){ toastEl=document.createElement('div'); toastEl.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);z-index:100;opacity:0;transition:.2s'; document.body.appendChild(toastEl); } toastEl.textContent=msg; toastEl.style.opacity='1'; setTimeout(()=>toastEl.style.opacity='0',1200); }
+
+  // Init step highlight on focus
+  document.getElementById('step1').addEventListener('focusin', ()=>setStep(0));
+  document.getElementById('step2').addEventListener('focusin', ()=>setStep(1));
+  document.getElementById('step3').addEventListener('focusin', ()=>setStep(2));
+  document.getElementById('step4').addEventListener('focusin', ()=>setStep(3));
+</script>
+</body>
+</html>

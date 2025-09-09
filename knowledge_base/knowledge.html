@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aquaverse — Knowledge Base (Guides & FAQs)</title>
+<meta name="description" content="All-in-one knowledge base for Aquaverse partners: onboarding, non-technical integration, sales & marketing, operations, finance, legal, FAQs, glossary, and templates." />
+<meta name="theme-color" content="#2563eb" />
+<link rel="icon" href="/media/favicon.ico" />
+<style>
+  :root{
+    --container:1200px; --bg:#ffffff; --text:#0f172a; --muted:#475569; --border:#e5e7eb; --panel:#fff;
+    --blue:#2563eb; --blue-700:#1d4ed8; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --violet:#7c3aed; --cyan:#06b6d4;
+    --shadow:0 8px 26px rgba(2,6,23,.08); --radius:16px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;min-width:0}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial;overflow-x:hidden}
+  img,svg,video{max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--mono);font-size:13px}
+  .container{max-width:var(--container);margin:0 auto;padding:0 16px;overflow-x:clip}
+  .section{padding:clamp(28px,4vw,56px) 0}
+  .muted{color:var(--muted)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;box-shadow:var(--shadow);font-weight:700}
+  .btn:hover{background:#f8fafc}
+  .btn:focus-visible{outline:3px solid #93c5fd; outline-offset:2px}
+  .btn-primary{background:var(--blue);border-color:transparent;color:#fff; padding: 10px; border-radius: 10px;}
+  .btn-primary:hover{background:var(--blue-700)}
+  .pill{display:inline-flex;align-items:center;border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:var(--shadow)}
+  .badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;background:#fff}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:#fff;cursor:pointer;user-select:none}
+  .chip[data-active="true"]{background:#eff6ff;border-color:#bfdbfe}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 0}
+  .hero{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-bottom:1px solid var(--border)}
+  .hero h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.02em;margin:.2em 0 .1em}
+
+  /* Layout */
+  .page{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,30vw,360px);gap:clamp(14px,2vw,24px);align-items:start}
+  @media (max-width:1100px){.page{grid-template-columns:1fr}}
+  .sticky{position:sticky;top:86px;height:max-content}
+
+  /* Grids & tables */
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .grid-2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .grid-3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
+  table{width:100%;border-collapse:collapse;min-width:740px}
+  th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+
+  /* KB article */
+  .kb-article{display:grid;gap:10px}
+  .kb-article .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .kb-steps{display:grid;gap:8px}
+  .kb-steps label{display:flex;gap:8px;align-items:flex-start}
+  .kb-progress{height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden}
+  .kb-progress > span{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#2563eb)}
+  .kb-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* FAQ accordion */
+  details.kb-faq{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff}
+  details.kb-faq + details.kb-faq{margin-top:8px}
+  details.kb-faq[open]{box-shadow:var(--shadow)}
+  details.kb-faq summary{cursor:pointer;list-style:none}
+  details.kb-faq summary::-webkit-details-marker{display:none}
+
+  .mark{background:linear-gradient(transparent 60%, #fde68a 60%)}
+
+  footer{border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+ <style>
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main navbar */
+        .navbar { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 14px 0;
+        }
+        .nav-content { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+        .nav-left { 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+        }
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button */
+        .dropdown-btn {
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-btn:hover,
+        .dropdown.active .dropdown-btn {
+            background-color: #f1f5f9;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+
+        .dropdown.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 16px;
+            min-width: 320px;
+            z-index: 1000;
+            
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.2s ease;
+        }
+
+        .dropdown.active .dropdown-menu,
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+/* ---------- DROP-IN FIX ---------- */
+.dropdown-grid{
+  display:grid;
+  gap:8px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+/* single-item menus (About) – optional centre */
+.dropdown-grid[style*="grid-template-columns:1fr"]{
+  justify-items:center;
+}
+
+@media(max-width:768px){
+  .dropdown-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+        .dropdown-item {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.15s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .dropdown-item-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-item-desc {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Demo content */
+        .demo-content {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .demo-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top utility bar -->
+    <div class="util">
+        <div class="container util-row">
+            <div class="marquee">
+                <div>
+                    <a href="#updates" class="underline">New: Peak Season Partner Toolkit 2025 is live — Download the kit</a>
+                </div>
+            </div>
+            <div class="hidden-sm flex items-center gap-8">
+                <a href="#lang" class="underline">EN</a>
+                <a href="#status" class="flex items-center gap-4">
+                    <span class="status-dot"></span>
+                    <span>Status</span>
+                </a>
+                <a href="/login/login.html" class="underline">Partner Login</a>
+                <a href="/contact/contact.html" class="underline">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navbar -->
+    <div class="navbar">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="/index.html" class="flex items-center gap-4">
+                    <div class="logo"><img src="/media/aquaverselogo-alt.svg"></div>
+                    <span class="fw-700">Aquaverse Partners</span>
+                </a>
+            </div>
+
+            <nav class="nav-menu hidden-sm">
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Build
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/doc/doc.html" class="dropdown-item">
+                                <div class="dropdown-item-title">API Docs</div>
+                                <div class="dropdown-item-desc">REST/GraphQL, quick starts, SDKs.</div>
+                            </a>
+                            <a href="/status/status.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Status</div>
+                                <div class="dropdown-item-desc">All systems operational.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Sell
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/catalog/cat.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Ticket Catalog</div>
+                                <div class="dropdown-item-desc">All products & pricing.</div>
+                            </a>
+                            <a href="/corporate/corp.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Corporate Bookings</div>
+                                <div class="dropdown-item-desc">Groups, MICE, offsites.</div>
+                            </a>
+                            <a href="/comission&terms/terms.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Commission & Terms</div>
+                                <div class="dropdown-item-desc">Clear revenue share.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Operate
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/qr spec/qr.html" class="dropdown-item">
+                                <div class="dropdown-item-title">QR Specs</div>
+                                <div class="dropdown-item-desc">Formats, DPI, samples.</div>
+                            </a>
+                            <a href="/inatgration/intagration.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Integrations</div>
+                                <div class="dropdown-item-desc">Soraso, Webflow Orders API.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Market
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/Media Room/media.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Media Library</div>
+                                <div class="dropdown-item-desc">Logos, images, videos.</div>
+                            </a>
+                            <a href="/brand guidline/brand.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Brand Guidelines</div>
+                                <div class="dropdown-item-desc">Usage rules & assets.</div>
+                            </a>
+                            <a href="/co-op market/market.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Co‑op Campaigns</div>
+                                <div class="dropdown-item-desc">Ready-to-run kits.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Learn
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/training_videos/videos.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Training Videos</div>
+                                <div class="dropdown-item-desc">Park 101, Sales, Ops.</div>
+                            </a>
+                            <a href="/webinars/webinars.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Webinars</div>
+                                <div class="dropdown-item-desc">Upcoming partner sessions.</div>
+                            </a>
+                            <a href="/knowledge_base/knowledge.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Knowledge Base</div>
+                                <div class="dropdown-item-desc">FAQs & guides.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        About
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/about/about.html" class="dropdown-item">
+                                <div class="dropdown-item-title">What is Aquaverse</div>
+                                <div class="dropdown-item-desc">The world of Sony IP.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="hidden-sm flex items-center gap-4">
+                <a class="btn btn-primary" href="/signup/signup.html">Get API Key ➜</a>
+                <a class="btn btn-secondary" href="/corporate/corp.html">Corporate Booking ➜</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add click functionality for dropdowns
+        document.querySelectorAll('.dropdown-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const dropdown = btn.closest('.dropdown');
+                const isActive = dropdown.classList.contains('active');
+                
+                // Close all other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+                
+                // Toggle current dropdown
+                if (!isActive) {
+                    dropdown.classList.add('active');
+                }
+                
+                e.stopPropagation();
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+        });
+
+        // Prevent dropdown from closing when clicking inside it
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+
+<section class="hero section" aria-labelledby="page-title">
+  <div class="container">
+    <div class="badge">Knowledge Base</div>
+    <h1 id="page-title">Aquaverse Partner Knowledge Base</h1>
+    <p class="muted">All the essentials in one place: onboarding, integration, sales & marketing, operations, finance, legal, FAQs, templates, and glossary. Plain-English, mobile-first, and printable.</p>
+    <div class="row" style="gap:8px;margin-top:8px">
+      <a class="btn-primary" href="#quickstart">Quick start</a>
+      <button class="btn" id="printPage" type="button">Print / Save PDF</button>
+      <a class="btn" href="#faqs">FAQs</a>
+      <a class="btn" href="#templates">Templates</a>
+    </div>
+  </div>
+</section>
+
+<main id="main" class="container section page" role="main">
+  <!-- LEFT: content -->
+  <div style="display:grid;gap:16px;min-width:0">
+
+    <!-- Filters & search -->
+    <section class="card" aria-label="Filter and search">
+      <div class="row"><h2 style="margin:0">Find answers fast</h2><span class="badge" id="resCount">—</span></div>
+      <div class="row" style="gap:8px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip" data-tag="onboarding" data-active="true">Onboarding</span>
+          <span class="chip" data-tag="integration" data-active="true">Integration</span>
+          <span class="chip" data-tag="sales" data-active="true">Sales & Marketing</span>
+          <span class="chip" data-tag="ops" data-active="true">Operations</span>
+          <span class="chip" data-tag="finance" data-active="true">Finance</span>
+          <span class="chip" data-tag="legal" data-active="true">Legal</span>
+          <span class="chip" data-tag="training" data-active="true">Training</span>
+        </div>
+        <input id="kbSearch" class="btn" type="search" placeholder="Search guides & FAQs…" style="flex:1;min-width:220px">
+      </div>
+    </section>
+
+    <!-- Quick start -->
+    <section id="quickstart" class="card kb-article" data-tags="onboarding integration">
+      <div class="row"><h2 style="margin:0">Quick start (30–90 minutes)</h2><div class="kb-actions"><button class="btn" data-copy="#quickstart">Copy link</button><span class="badge">No engineering</span></div></div>
+      <div class="kb-progress" aria-label="Completion"><span id="qsProg" style="width:0%"></span></div>
+      <div class="kb-steps">
+        <label><input type="checkbox" data-qstep> Sign the agreement & receive your partner label</label>
+        <label><input type="checkbox" data-qstep> Create a hosted checkout link in your language</label>
+        <label><input type="checkbox" data-qstep> Place the link on your site header/footer + a landing page</label>
+        <label><input type="checkbox" data-qstep> Update social bios & add to email signatures</label>
+        <label><input type="checkbox" data-qstep> Make a test purchase and verify receipt + QR</label>
+        <label><input type="checkbox" data-qstep> Brief your frontline team (use Training Videos)</label>
+      </div>
+      <div class="row" style="gap:8px;margin-top:8px">
+        <a class="btn" href="/Aquaverse Integration Guide (No-Code).html" target="_blank" rel="noreferrer">Open non‑technical guide</a>
+        <a class="btn" href="/Aquaverse Integration Overview (Executive).html" target="_blank" rel="noreferrer">Executive overview</a>
+        <a class="btn" href="/Aquaverse QR Ticket Specs.html" target="_blank" rel="noreferrer">QR ticket specs</a>
+      </div>
+    </section>
+
+    <!-- Guides -->
+    <section id="guides" class="card kb-article" data-tags="onboarding integration sales ops training">
+      <div class="row"><h2 style="margin:0">Step-by-step guides</h2><div class="kb-actions"><button class="btn" data-copy="#guides">Copy link</button><button class="btn" id="expandAll">Expand all</button><button class="btn" id="collapseAll">Collapse all</button></div></div>
+      <details open class="card" data-article-id="guide-hosted">
+        <summary><strong>1) Launch with a hosted checkout link (fastest)</strong> <span class="badge">15–30 min</span></summary>
+        <ol style="padding-left:20px;margin:8px 0">
+          <li>Open the <a href="/Aquaverse Integration Guide (No-Code).html#builder" target="_blank">Hosted / Deep-link Builder</a>.</li>
+          <li>Enter your <em>partner label</em> and choose language.</li>
+          <li>Copy the link and place on your site (header + CTA button).</li>
+          <li>Add the same link to social bios and email signatures.</li>
+          <li>Make a test purchase and confirm the QR email arrives.</li>
+        </ol>
+        <div class="kb-actions"><button class="btn" data-helpful>Was this helpful?</button></div>
+      </details>
+      <details class="card" data-article-id="guide-deeplink">
+        <summary><strong>2) Deep-link to specific products</strong> <span class="badge">20–40 min</span></summary>
+        <ol style="padding-left:20px;margin:8px 0">
+          <li>Pick a product slug in the Link Builder.</li>
+          <li>Set <code>date</code> and <code>lang</code> if needed.</li>
+          <li>Use UTM tags to attribute campaigns.</li>
+          <li>Place on promo pages and ads.</li>
+        </ol>
+        <div class="kb-actions"><button class="btn" data-helpful>Was this helpful?</button></div>
+      </details>
+      <details class="card" data-article-id="guide-api">
+        <summary><strong>3) API access (for later)</strong> <span class="badge">Low‑code</span></summary>
+        <p>Start no‑code first. If you need real‑time inventory, carting, or partner-hosted flows, request credentials and follow the docs.</p>
+        <ul style="padding-left:18px;margin:6px 0">
+          <li><a href="/api-signup.html">Request API access</a></li>
+          <li><a href="/docs.html">API & Webhooks docs</a></li>
+        </ul>
+        <div class="kb-actions"><button class="btn" data-helpful>Was this helpful?</button></div>
+      </details>
+      <details class="card" data-article-id="guide-talking">
+        <summary><strong>4) Talk about Aquaverse (sales play)</strong> <span class="badge">Copy-friendly</span></summary>
+        <div class="grid-2">
+          <div class="card"><strong>Headline</strong><p class="muted">Buy Aquaverse tickets in seconds. Instant QR. Family‑first fun.</p><button class="btn" data-copytext>Copy</button></div>
+          <div class="card"><strong>Bullets</strong><ul style="padding-left:18px;margin:6px 0"><li>Skip the line with instant QR</li><li>Thailand’s cinematic water & theme park</li><li>Flexible dates and add‑ons</li></ul><button class="btn" data-copytext>Copy</button></div>
+        </div>
+      </details>
+      <details class="card" data-article-id="guide-ops">
+        <summary><strong>5) Ops: manage guest issues</strong> <span class="badge">Checklist</span></summary>
+        <ul style="padding-left:18px;margin:6px 0"><li>Resend ticket: guest uses receipt page; or contact trade desk</li><li>Scanning problem: increase brightness, remove screen protector</li><li>Date change: follow partner policy • fees may apply</li></ul>
+      </details>
+    </section>
+
+    <!-- FAQs -->
+    <section id="faqs" class="card kb-article" data-tags="onboarding integration sales ops finance legal training">
+      <div class="row"><h2 style="margin:0">FAQs</h2><div class="kb-actions"><button class="btn" data-copy="#faqs">Copy link</button></div></div>
+      <details class="kb-faq"><summary><strong>Do we need developers to start?</strong></summary><p class="muted">No. Use a hosted checkout link. Add deep links or API later if you need.</p></details>
+      <details class="kb-faq"><summary><strong>How quickly do guests receive tickets?</strong></summary><p class="muted">Immediately after payment. They receive an email (and optionally SMS) with QR.</p></details>
+      <details class="kb-faq"><summary><strong>What’s the commission and payout schedule?</strong></summary><p class="muted">See the <a href="/commission-terms.html">Commission & Terms</a> page for the latest tiers and monthly settlement flow.</p></details>
+      <details class="kb-faq"><summary><strong>Can we use our own branding?</strong></summary><p class="muted">Yes—co‑brand your landing pages and marketing. Use assets and rules in the <a href="/Aquaverse Brand Guidelines.html">Brand Guidelines</a>.</p></details>
+      <details class="kb-faq"><summary><strong>Are screenshots of tickets accepted?</strong></summary><p class="muted">Yes. Each QR is validated server‑side and can’t be reused.</p></details>
+      <details class="kb-faq"><summary><strong>Do you support Thai?</strong></summary><p class="muted">Yes—Thai and English are supported where available.</p></details>
+      <details class="kb-faq"><summary><strong>Where do I find status updates?</strong></summary><p class="muted">Check the <a href="/status.html">Status page</a> for uptime, incidents, and maintenance.</p></details>
+    </section>
+
+    <!-- Operations -->
+    <section id="operations" class="card kb-article" data-tags="ops training">
+      <div class="row"><h2 style="margin:0">Operations playbook</h2><span class="badge">Frontline friendly</span></div>
+      <div class="grid-3" style="margin-top:8px">
+        <div class="card"><strong>Before the visit</strong><ul style="padding-left:18px;margin:6px 0"><li>Guests receive QR by email</li><li>Remind to check spam and save</li></ul></div>
+        <div class="card"><strong>At entry</strong><ul style="padding-left:18px;margin:6px 0"><li>Brightness up • 10 cm from scanner</li><li>Check name/ID if flagged</li></ul></div>
+        <div class="card"><strong>Escalation</strong><ul style="padding-left:18px;margin:6px 0"><li>Trade desk: agents@aquaverse.com</li><li>Status: /status.html</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Finance -->
+    <section id="finance" class="card kb-article" data-tags="finance">
+      <div class="row"><h2 style="margin:0">Finance & reporting</h2><span class="badge">Monthly statements</span></div>
+      <div class="grid-2" style="margin-top:8px">
+        <div class="card"><h3 style="margin:0 0 6px">Commission</h3><p class="muted">Percentage of net ticket revenue; bundles/add‑ons where applicable. See <a href="/commission-terms.html">full terms</a>.</p></div>
+        <div class="card"><h3 style="margin:0 0 6px">Settlement</h3><p class="muted">Payout by bank transfer after monthly statement. Refunds/chargebacks netted.</p></div>
+      </div>
+      <div class="table-wrap" style="margin-top:8px">
+        <table aria-label="Report fields">
+          <thead><tr><th>Field</th><th>Description</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Order ID</td><td>Unique purchase reference</td><td>AV-248519</td></tr>
+            <tr><td>Partner label</td><td>Attribution tag</td><td>yourbrand</td></tr>
+            <tr><td>Product</td><td>Ticket/bundle purchased</td><td>Day Pass + Meal</td></tr>
+            <tr><td>Date</td><td>Visit date (local)</td><td>2025-08-12</td></tr>
+            <tr><td>Amount</td><td>Total paid</td><td>THB 3,600</td></tr>
+            <tr><td>Commission</td><td>Your share</td><td>THB 360</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Legal & compliance -->
+    <section id="legal" class="card kb-article" data-tags="legal">
+      <div class="row"><h2 style="margin:0">Legal & compliance (plain English)</h2><span class="badge">PDPA/GDPR aware</span></div>
+      <div class="grid-2" style="margin-top:8px">
+        <div class="card"><h3 style="margin:0 0 6px">Payments & security</h3><ul style="padding-left:18px;margin:6px 0"><li>Handled on PCI‑compliant systems</li><li>HTTPS everywhere</li><li>Access by role, least‑privilege</li></ul></div>
+        <div class="card"><h3 style="margin:0 0 6px">Data processing</h3><ul style="padding-left:18px;margin:6px 0"><li>Used to issue QR tickets</li><li>DPA available on request</li><li>Regional compliance supported</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Templates & snippets -->
+    <section id="templates" class="card kb-article" data-tags="sales ops">
+      <div class="row"><h2 style="margin:0">Templates & snippets</h2><div class="kb-actions"><button class="btn" data-copy="#templates">Copy link</button></div></div>
+      <div class="grid-2">
+        <div class="card"><strong>Email: launch announcement</strong><pre class="card"><code>Subject: Buy Aquaverse tickets — instant QR
+
+Hi {{first_name}},
+We now sell Aquaverse tickets directly. It takes seconds and you receive an instant QR.
+
+→ Buy now: {{your_link}}
+
+Highlights:
+• Thailand’s cinematic water & theme park
+• Instant QR, easy entry
+• Flexible dates and add‑ons
+
+Thanks,
+{{your_brand}}</code></pre><button class="btn" data-copycode>Copy email</button></div>
+        <div class="card"><strong>Website CTA button (low‑code)</strong><pre class="card"><code>&lt;a href="https://tickets.aquaverse.com/?partner=YOURLABEL" class="btn"&gt;
+  Buy Aquaverse Tickets
+&lt;/a&gt;</code></pre><button class="btn" data-copycode>Copy HTML</button></div>
+      </div>
+    </section>
+
+    <!-- Glossary -->
+    <section id="glossary" class="card kb-article" data-tags="onboarding integration sales ops finance legal training">
+      <div class="row"><h2 style="margin:0">Glossary</h2><span class="badge">Plain-English</span></div>
+      <div class="grid-3" style="margin-top:8px">
+        <div class="card"><strong>Partner label</strong><p class="muted">Identifier we use to attribute your sales.</p></div>
+        <div class="card"><strong>Hosted checkout</strong><p class="muted">A link to our secure purchase page. Fastest way to launch.</p></div>
+        <div class="card"><strong>UTM tags</strong><p class="muted">Tracking parameters (source, medium, campaign) added to URLs.</p></div>
+        <div class="card"><strong>QR ticket</strong><p class="muted">Scannable code sent by email after purchase.</p></div>
+        <div class="card"><strong>Settlement</strong><p class="muted">Monthly payout with statement of sales and commission.</p></div>
+        <div class="card"><strong>DPA</strong><p class="muted">Data Processing Agreement that defines responsibilities.</p></div>
+      </div>
+    </section>
+
+    <!-- What's new / Changelog (lightweight) -->
+    <section id="changelog" class="card kb-article" data-tags="onboarding integration ops sales">
+      <div class="row"><h2 style="margin:0">What’s new</h2><span class="badge">Release notes</span></div>
+      <ul style="padding-left:18px;margin:6px 0">
+        <li><strong>2025‑08‑15:</strong> Added non‑technical integration guide and executive one‑pager.</li>
+        <li><strong>2025‑07‑30:</strong> Ticket catalog updated with seasonal bundles.</li>
+        <li><strong>2025‑06‑18:</strong> Training video series refreshed.</li>
+      </ul>
+    </section>
+
+    <!-- Support CTA -->
+    <section id="support" class="card kb-article" data-tags="onboarding ops sales finance legal">
+      <div class="row"><h2 style="margin:0">Need help?</h2><span class="badge">We’re here</span></div>
+      <div class="grid-3" style="margin-top:8px">
+        <div class="card"><strong>Partner desk</strong><p class="muted"><a href="mailto:agents@aquaverse.com">agents@aquaverse.com</a></p></div>
+        <div class="card"><strong>Status & incidents</strong><p class="muted"><a href="/status.html">/status.html</a></p></div>
+        <div class="card"><strong>Media & branding</strong><p class="muted"><a href="/Aquaverse Brand Guidelines.html">Brand guidelines</a></p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- RIGHT: sticky TOC -->
+  <aside class="sticky" aria-label="On this page">
+    <section class="card">
+      <div class="row" style="gap:8px"><h3 style="margin:0">On this page</h3><span class="badge" id="reading">—</span></div>
+      <div style="display:grid;gap:8px">
+        <input id="finder" type="search" class="btn" placeholder="Quick find section…" aria-label="Quick find" />
+        <nav id="toc" style="display:grid;gap:6px"></nav>
+      </div>
+    </section>
+    <section class="card">
+      <h3 style="margin:0 0 6px">Quick links</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="pill" href="/Aquaverse Integration Guide (No-Code).html" target="_blank">Integration (No‑code)</a>
+        <a class="pill" href="/Aquaverse Integration Overview (Executive).html" target="_blank">Executive overview</a>
+        <a class="pill" href="/Aquaverse Brand Guidelines.html" target="_blank">Brand</a>
+        <a class="pill" href="/Aquaverse QR Ticket Specs.html" target="_blank">QR specs</a>
+        <a class="pill" href="/training.html" target="_blank">Training</a>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="container" style="padding:20px 0;display:flex;justify-content:space-between;align-items:center">
+    <div class="muted" style="font-size:12px">© <span id="year"></span> Columbia Pictures Aquaverse.</div>
+    <div style="display:flex;gap:10px;font-size:12px" class="muted"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Print
+  document.getElementById('printPage').addEventListener('click', ()=> window.print());
+
+  // ---------- TOC build + quick find ----------
+  const toc=document.getElementById('toc');
+  const finder=document.getElementById('finder');
+  const sections=[...document.querySelectorAll('main section.kb-article[id]')];
+  sections.forEach(sec=>{ const a=document.createElement('a'); a.href='#'+sec.id; const h=sec.querySelector('h2'); a.textContent=h? h.textContent.trim(): sec.id; a.className='btn'; a.style.whiteSpace='nowrap'; toc.appendChild(a); });
+  finder.addEventListener('input', ()=>{ const q=finder.value.toLowerCase(); [...toc.querySelectorAll('a')].forEach(a=> a.style.display = a.textContent.toLowerCase().includes(q)?'flex':'none'); });
+  const reading=document.getElementById('reading');
+  const obs=new IntersectionObserver(entries=>{
+    const vis=entries.filter(e=> e.isIntersecting).sort((a,b)=> b.intersectionRatio - a.intersectionRatio)[0];
+    if(!vis) return; const id=vis.target.id; const link=toc.querySelector(`a[href="#${id}"]`); if(link){ reading.textContent=link.textContent; [...toc.querySelectorAll('a')].forEach(a=> a.style.opacity = (a===link? '1':'0.6')); }
+  }, {rootMargin:'-40% 0px -55% 0px', threshold:[0,0.25,0.5,0.75,1]});
+  sections.forEach(sec=> obs.observe(sec));
+
+  // ---------- Filters & search ----------
+  const chips=[...document.querySelectorAll('.chip')];
+  const search=document.getElementById('kbSearch');
+  const resCount=document.getElementById('resCount');
+  const articles=[...document.querySelectorAll('.kb-article')];
+  function activeTags(){ return chips.filter(c=> c.getAttribute('data-active')==='true').map(c=> c.getAttribute('data-tag')); }
+  function inTags(el){ const tags=(el.getAttribute('data-tags')||'').split(/\s+/); const act=activeTags(); return act.every(t=> true) ? true : tags.some(t=> act.includes(t)); }
+  function highlight(el, q){
+    const marks=el.querySelectorAll('mark'); marks.forEach(m=>{ const p=m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+    if(!q) return; const walker=document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode:n=> n.nodeValue.trim().length>0? NodeFilter.FILTER_ACCEPT: NodeFilter.FILTER_REJECT});
+    const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi');
+    const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node=>{ const frag=document.createDocumentFragment(); let last=0; const text=node.nodeValue; text.replace(re,(m,idx)=>{ frag.appendChild(document.createTextNode(text.slice(last,idx))); const mark=document.createElement('mark'); mark.className='mark'; mark.textContent=m; frag.appendChild(mark); last=idx+m.length; }); if(last){ frag.appendChild(document.createTextNode(text.slice(last))); node.parentNode.replaceChild(frag,node);} });
+  }
+  function applyFilters(){
+    const q=(search.value||'').trim().toLowerCase();
+    let visible=0;
+    articles.forEach(a=>{
+      const tagOk = inTags(a);
+      const textOk = !q || a.innerText.toLowerCase().includes(q);
+      a.style.display = (tagOk && textOk)? 'grid':'none';
+      highlight(a, q);
+      if(a.style.display!=='none') visible++;
+    });
+    resCount.textContent = visible + ' visible';
+  }
+  chips.forEach(c=> c.addEventListener('click', ()=>{ c.setAttribute('data-active', c.getAttribute('data-active')==='true'?'false':'true'); applyFilters(); }));
+  search.addEventListener('input', ()=>{ clearTimeout(search._t); search._t=setTimeout(applyFilters, 180); });
+  applyFilters();
+
+  // ---------- Quickstart progress ----------
+  const QSKEY='av_kb_qs_v1';
+  const steps=[...document.querySelectorAll('[data-qstep]')];
+  const bar=document.getElementById('qsProg');
+  function loadQS(){ try{ const s=JSON.parse(localStorage.getItem(QSKEY)||'[]'); steps.forEach((cb,i)=> cb.checked=!!s[i]); }catch{} calcQS(); }
+  function saveQS(){ localStorage.setItem(QSKEY, JSON.stringify(steps.map(cb=> cb.checked))); calcQS(); }
+  function calcQS(){ const done=steps.filter(cb=> cb.checked).length; const pct=Math.round(100*done/steps.length)||0; bar.style.width=pct+'%'; bar.title=pct+'% complete'; }
+  steps.forEach(cb=> cb.addEventListener('change', saveQS)); loadQS();
+
+  // ---------- Expand/Collapse all in Guides ----------
+  const ex=document.getElementById('expandAll');
+  const co=document.getElementById('collapseAll');
+  if(ex && co){ ex.addEventListener('click', ()=> document.querySelectorAll('#guides details').forEach(d=> d.open=true)); co.addEventListener('click', ()=> document.querySelectorAll('#guides details').forEach(d=> d.open=false)); }
+
+  // ---------- Helpful buttons ----------
+  document.querySelectorAll('[data-helpful]').forEach(btn=>{
+    const id=btn.closest('[data-article-id]')?.getAttribute('data-article-id')||Math.random().toString(36).slice(2);
+    const KEY='av_kb_help_'+id;
+    if(localStorage.getItem(KEY)){ btn.textContent='Thanks for the feedback!'; btn.disabled=true; }
+    btn.addEventListener('click', ()=>{ localStorage.setItem(KEY,'1'); btn.textContent='Thanks for the feedback!'; btn.disabled=true; });
+  });
+
+  // ---------- Copy link to section ----------
+  document.querySelectorAll('[data-copy]').forEach(b=>{
+    b.addEventListener('click', ()=>{ const href=location.origin+location.pathname + b.getAttribute('data-copy'); navigator.clipboard.writeText(href); b.textContent='Copied!'; setTimeout(()=> b.textContent='Copy link', 1400); });
+  });
+
+  // ---------- Copy inline text/code ----------
+  function copyFrom(el){
+    const pre = el.parentElement.querySelector('pre');
+    if(pre){ navigator.clipboard.writeText(pre.innerText).then(()=>{ el.textContent='Copied!'; setTimeout(()=> el.textContent='Copy', 1400); }); return; }
+    const txt = el.parentElement.querySelector('p,ul,ol');
+    if(txt){ navigator.clipboard.writeText(txt.innerText).then(()=>{ el.textContent='Copied!'; setTimeout(()=> el.textContent='Copy', 1400); }); }
+  }
+  document.querySelectorAll('[data-copytext],[data-copycode]').forEach(btn=> btn.addEventListener('click', ()=> copyFrom(btn)));
+</script>
+</body>
+</html>

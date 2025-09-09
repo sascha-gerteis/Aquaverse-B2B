@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aquaverse — Login & Sign up</title>
+<meta name="description" content="Secure access for Aquaverse partners. Log in or create an account. Accessible, responsive, and no horizontal overflow." />
+<meta name="theme-color" content="#2563eb" />
+<link rel="icon" href="/media/favicon.ico" />
+<style>
+  :root{
+    --container:1100px; --bg:#ffffff; --text:#0f172a; --muted:#475569; --border:#e5e7eb; --panel:#fff;
+    --blue:#2563eb; --blue-700:#1d4ed8; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --violet:#7c3aed;
+    --shadow:0 8px 26px rgba(2,6,23,.08); --radius:16px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;min-width:0}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial;overflow-x:hidden}
+  img,svg,video{max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:var(--container);margin:0 auto;padding:0 16px;overflow-x:clip}
+  .section{padding:clamp(28px,4vw,56px) 0}
+  .muted{color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;box-shadow:var(--shadow);font-weight:700}
+  .btn:hover{background:#f8fafc}
+  .btn:focus-visible{outline:3px solid #93c5fd; outline-offset:2px}
+  .btn-primary{background:var(--blue);border-color:transparent;color:#fff; padding: 10px; border-radius: 10px;}
+  .btn-primary:hover{background:var(--blue-700)}
+  .pill{display:inline-flex;align-items:center;border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:var(--shadow)}
+  .badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;background:#fff}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 0}
+  .hero{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-bottom:1px solid var(--border)}
+  .hero h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.02em;margin:.2em 0 .1em}
+
+  /* Layout */
+  .page{display:grid;grid-template-columns:1fr;gap:clamp(14px,2vw,24px)}
+  .auth{display:grid;gap:16px;grid-template-columns:1fr minmax(320px,430px)}
+  @media (max-width:1000px){.auth{grid-template-columns:1fr}}
+
+  .field{display:grid;gap:6px}
+  .input, select, textarea{border:1px solid var(--border);border-radius:12px;padding:12px;width:100%}
+  .hint{font-size:12px;color:var(--muted)}
+  .error .hint{color:var(--red)}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;cursor:pointer}
+  .tab[aria-selected="true"]{background:#eef2ff;border-color:#c7d2fe}
+
+  .strength{height:8px;border-radius:999px;background:#f1f5f9;overflow:hidden}
+  .bar{height:100%;width:0%;transition:width .2s}
+  .bar.s0{background:#e2e8f0}
+  .bar.s1{background:#ef4444}
+  .bar.s2{background:#f59e0b}
+  .bar.s3{background:#10b981}
+  .bar.s4{background:#0ea5e9}
+
+  .oauth{display:flex;gap:8px;flex-wrap:wrap}
+  .oauth .btn{background:#fff}
+
+  footer{border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Navigation Bar</title>
+    <style>
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main navbar */
+        .navbar { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 14px 0;
+        }
+        .nav-content { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+        .nav-left { 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+        }
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button */
+        .dropdown-btn {
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-btn:hover,
+        .dropdown.active .dropdown-btn {
+            background-color: #f1f5f9;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+
+        .dropdown.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 16px;
+            min-width: 320px;
+            z-index: 1000;
+            
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.2s ease;
+        }
+
+        .dropdown.active .dropdown-menu,
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+/* ---------- DROP-IN FIX ---------- */
+.dropdown-grid{
+  display:grid;
+  gap:8px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+/* single-item menus (About) – optional centre */
+.dropdown-grid[style*="grid-template-columns:1fr"]{
+  justify-items:center;
+}
+
+@media(max-width:768px){
+  .dropdown-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+        .dropdown-item {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.15s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .dropdown-item-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-item-desc {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Demo content */
+        .demo-content {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .demo-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top utility bar -->
+    <div class="util">
+        <div class="container util-row">
+            <div class="marquee">
+                <div>
+                    <a href="#updates" class="underline">New: Peak Season Partner Toolkit 2025 is live — Download the kit</a>
+                </div>
+            </div>
+            <div class="hidden-sm flex items-center gap-8">
+                <a href="#lang" class="underline">EN</a>
+                <a href="#status" class="flex items-center gap-4">
+                    <span class="status-dot"></span>
+                    <span>Status</span>
+                </a>
+                <a href="/login/login.html" class="underline">Partner Login</a>
+                <a href="/contact/contact.html" class="underline">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navbar -->
+    <div class="navbar">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="/index.html" class="flex items-center gap-4">
+                    <div class="logo"><img src="/media/aquaverselogo-alt.svg"></div>
+                    <span class="fw-700">Aquaverse Partners</span>
+                </a>
+            </div>
+
+            <nav class="nav-menu hidden-sm">
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Build
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/doc/doc.html" class="dropdown-item">
+                                <div class="dropdown-item-title">API Docs</div>
+                                <div class="dropdown-item-desc">REST/GraphQL, quick starts, SDKs.</div>
+                            </a>
+                            <a href="/status/status.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Status</div>
+                                <div class="dropdown-item-desc">All systems operational.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Sell
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/catalog/cat.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Ticket Catalog</div>
+                                <div class="dropdown-item-desc">All products & pricing.</div>
+                            </a>
+                            <a href="/corporate/corp.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Corporate Bookings</div>
+                                <div class="dropdown-item-desc">Groups, MICE, offsites.</div>
+                            </a>
+                            <a href="/comission&terms/terms.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Commission & Terms</div>
+                                <div class="dropdown-item-desc">Clear revenue share.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Operate
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/qr spec/qr.html" class="dropdown-item">
+                                <div class="dropdown-item-title">QR Specs</div>
+                                <div class="dropdown-item-desc">Formats, DPI, samples.</div>
+                            </a>
+                            <a href="/inatgration/intagration.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Integrations</div>
+                                <div class="dropdown-item-desc">Soraso, Webflow Orders API.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Market
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/Media Room/media.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Media Library</div>
+                                <div class="dropdown-item-desc">Logos, images, videos.</div>
+                            </a>
+                            <a href="/brand guidline/brand.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Brand Guidelines</div>
+                                <div class="dropdown-item-desc">Usage rules & assets.</div>
+                            </a>
+                            <a href="/co-op market/market.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Co‑op Campaigns</div>
+                                <div class="dropdown-item-desc">Ready-to-run kits.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Learn
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/training_videos/videos.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Training Videos</div>
+                                <div class="dropdown-item-desc">Park 101, Sales, Ops.</div>
+                            </a>
+                            <a href="/webinars/webinars.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Webinars</div>
+                                <div class="dropdown-item-desc">Upcoming partner sessions.</div>
+                            </a>
+                            <a href="/knowledge_base/knowledge.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Knowledge Base</div>
+                                <div class="dropdown-item-desc">FAQs & guides.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        About
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/about/about.html" class="dropdown-item">
+                                <div class="dropdown-item-title">What is Aquaverse</div>
+                                <div class="dropdown-item-desc">The world of Sony IP.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="hidden-sm flex items-center gap-4">
+                <a class="btn btn-primary" href="/signup/signup.html">Get API Key ➜</a>
+                <a class="btn btn-secondary" href="/corporate/corp.html">Corporate Booking ➜</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add click functionality for dropdowns
+        document.querySelectorAll('.dropdown-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const dropdown = btn.closest('.dropdown');
+                const isActive = dropdown.classList.contains('active');
+                
+                // Close all other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+                
+                // Toggle current dropdown
+                if (!isActive) {
+                    dropdown.classList.add('active');
+                }
+                
+                e.stopPropagation();
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+        });
+
+        // Prevent dropdown from closing when clicking inside it
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+
+<section class="hero section">
+  <div class="container">
+    <div class="badge" id="modeBadge">Login</div>
+    <h1 id="pageTitle">Partner Access</h1>
+    <p class="muted" id="pageDesc">Use your work email to sign in. New partner? Create an account to request access.</p>
+  </div>
+</section>
+
+<main id="main" class="container section page">
+  <div class="auth">
+
+    <!-- Left: helpful info -->
+    <section class="card" aria-labelledby="helpTitle">
+      <h2 id="helpTitle" style="margin-top:0">Welcome to Aquaverse Partner Access</h2>
+      <ul class="muted" style="padding-left:18px;margin-top:6px">
+        <li>Single account for <strong>Docs</strong>, <strong>Ticket Catalog</strong>, <strong>Corporate Booking</strong>, and <strong>Media Room</strong>.</li>
+        <li>Optional <strong>Two‑factor authentication</strong> for added security.</li>
+        <li>We support <strong>SSO</strong> (Google/Microsoft/Okta) for enterprises.</li>
+        <li>Need help? <a href="/contact.html#support">Contact Support</a> or check <a href="/status.html">Status</a>.</li>
+      </ul>
+      <div class="row" style="margin-top:12px">
+        <div class="badge">Bangkok time: <span id="bkkTime">—</span></div>
+        <a class="btn" href="/privacy.html">Privacy</a>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+      <h3 style="margin:0 0 6px">Security tips</h3>
+      <ul class="muted" style="padding-left:18px;margin-top:6px">
+        <li>Use a long passphrase (12+ chars). Avoid reusing passwords.</li>
+        <li>We’ll never ask for your password via email or chat.</li>
+        <li>Verify the domain: <code style="background:#f8fafc;padding:2px 6px;border-radius:6px">*.aquaverse.com</code></li>
+      </ul>
+    </section>
+
+    <!-- Right: auth forms -->
+    <section class="card" aria-labelledby="authTitle">
+      <div class="row" style="margin-bottom:8px">
+        <h2 id="authTitle" style="margin:0">Access</h2>
+        <div class="tabs" role="tablist">
+          <button id="tabLogin" class="tab" role="tab" aria-controls="panelLogin" aria-selected="true">Login</button>
+          <button id="tabSignup" class="tab" role="tab" aria-controls="panelSignup" aria-selected="false">Sign up</button>
+        </div>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <form id="panelLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+        <div class="field"><label for="lEmail">Work email</label><input id="lEmail" class="input" type="email" autocomplete="username" placeholder="name@company.com" required></div>
+        <div class="field">
+          <div class="row" style="justify-content:space-between"><label for="lPass">Password</label><button class="pill" type="button" id="lShow">Show</button></div>
+          <input id="lPass" class="input" type="password" autocomplete="current-password" required>
+          <div class="row" style="justify-content:space-between">
+            <label class="pill" style="gap:6px"><input type="checkbox" id="l2faToggle"> I have a 2FA code</label>
+            <a class="pill" href="#" id="magicLink">Email me a magic link</a>
+          </div>
+        </div>
+        <div id="l2fa" class="field" hidden>
+          <label for="lOtp">Two‑factor code</label>
+          <input id="lOtp" class="input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456">
+          <div class="hint">6‑digit code from your authenticator app.</div>
+        </div>
+        <label class="pill" style="gap:6px;margin-top:6px"><input type="checkbox" id="lRemember"> Keep me signed in</label>
+        <div class="oauth" style="margin-top:8px">
+          <button class="btn" type="button" data-oauth="google">Continue with Google</button>
+          <button class="btn" type="button" data-oauth="microsoft">Continue with Microsoft</button>
+          <button class="btn" type="button" data-oauth="okta">Continue with Okta</button>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn-primary" type="submit">Sign in</button>
+          <a class="btn" href="#signup" id="goSignup">Create account</a>
+        </div>
+        <div id="lMsg" class="badge" style="display:none;margin-top:8px"></div>
+      </form>
+
+      <!-- SIGNUP PANEL -->
+      <form id="panelSignup" role="tabpanel" aria-labelledby="tabSignup" hidden novalidate>
+        <div class="field"><label for="sName">Your name</label><input id="sName" class="input" placeholder="Full name" required></div>
+        <div class="field"><label for="sCompany">Company</label><input id="sCompany" class="input" placeholder="Company / OTA / Reseller" required></div>
+        <div class="field"><label for="sEmail">Work email</label><input id="sEmail" class="input" type="email" autocomplete="email" placeholder="name@company.com" required></div>
+        <div class="field">
+          <div class="row" style="justify-content:space-between"><label for="sPass">Password</label><button class="pill" type="button" id="sShow">Show</button></div>
+          <input id="sPass" class="input" type="password" autocomplete="new-password" required>
+          <div class="strength" aria-hidden="true"><div id="sBar" class="bar s0"></div></div>
+          <div id="sHint" class="hint">Use 12+ chars with upper/lower, number, and symbol.</div>
+        </div>
+        <div class="field"><label for="sRole">Your role</label>
+          <select id="sRole" class="input">
+            <option>Developer / IT</option>
+            <option>Operations</option>
+            <option>Finance</option>
+            <option>Marketing</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <label class="pill" style="gap:6px"><input type="checkbox" id="sTerms"> I agree to the <a href="/commission-terms.html" style="text-decoration:underline;margin-left:6px">terms</a></label>
+          <label class="pill" style="gap:6px"><input type="checkbox" id="sNews"> Send me product updates</label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn-primary" type="submit">Create account</button>
+          <a class="btn" href="#login" id="goLogin">I have an account</a>
+        </div>
+        <div id="sMsg" class="badge" style="display:none;margin-top:8px"></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container" style="padding:20px 0;display:flex;justify-content:space-between;align-items:center">
+    <div class="muted" style="font-size:12px">© <span id="year"></span> Columbia Pictures Aquaverse.</div>
+    <div style="display:flex;gap:10px;font-size:12px" class="muted"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+  // Year & Bangkok clock
+  document.getElementById('year').textContent = new Date().getFullYear();
+  function updateBkk(){ try{ const fmt = new Intl.DateTimeFormat(undefined,{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'}); document.getElementById('bkkTime').textContent = fmt.format(new Date()); }catch{ document.getElementById('bkkTime').textContent = '—'; } }
+  updateBkk(); setInterval(updateBkk, 60000);
+
+  // Helpers
+  function isEmail(s){ const at=s.indexOf('@'); const dot=s.lastIndexOf('.'); return at>0 && dot>at+1 && dot<s.length-1; }
+  function flash(el,msg){ el.style.display='inline-flex'; el.textContent=msg; setTimeout(()=> el.style.display='none', 3200); }
+  function toast(msg){ let t=document.getElementById('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; t.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);z-index:100;opacity:0;transition:.2s'; document.body.appendChild(t);} t.textContent=msg; t.style.opacity='1'; setTimeout(()=> t.style.opacity='0',1200); }
+
+  // Tabs / routing (#login, #signup)
+  const tabLogin = document.getElementById('tabLogin');
+  const tabSignup = document.getElementById('tabSignup');
+  const panelLogin = document.getElementById('panelLogin');
+  const panelSignup = document.getElementById('panelSignup');
+  const modeBadge = document.getElementById('modeBadge');
+  const pageTitle = document.getElementById('pageTitle');
+  const pageDesc = document.getElementById('pageDesc');
+
+  function setMode(mode){
+    const login = mode!== 'signup';
+    tabLogin.setAttribute('aria-selected', login?'true':'false');
+    tabSignup.setAttribute('aria-selected', login?'false':'true');
+    panelLogin.hidden = !login; panelSignup.hidden = login;
+    panelLogin.inert = !login; panelSignup.inert = login;
+    location.hash = login? '#login':'#signup';
+    modeBadge.textContent = login? 'Login':'Sign up';
+    pageTitle.textContent = login? 'Partner Login':'Create your partner account';
+    pageDesc.textContent = login? 'Use your work email to sign in. New partner? Create an account to request access.' : 'Fill in your details to request access. We’ll review and email you when your account is approved.';
+  }
+  tabLogin.addEventListener('click', ()=> setMode('login'));
+  tabSignup.addEventListener('click', ()=> setMode('signup'));
+  document.getElementById('goSignup').addEventListener('click', (e)=>{ e.preventDefault(); setMode('signup'); });
+  document.getElementById('goLogin').addEventListener('click', (e)=>{ e.preventDefault(); setMode('login'); });
+  window.addEventListener('hashchange', ()=>{ setMode(location.hash==='#signup'? 'signup':'login'); });
+  setMode(location.hash==='#signup'? 'signup':'login');
+
+  // Login form
+  const lEmail = document.getElementById('lEmail');
+  const lPass = document.getElementById('lPass');
+  const lShow = document.getElementById('lShow');
+  const lMsg = document.getElementById('lMsg');
+  const l2faToggle = document.getElementById('l2faToggle');
+  const l2fa = document.getElementById('l2fa');
+  const lOtp = document.getElementById('lOtp');
+  const lRemember = document.getElementById('lRemember');
+
+  lShow.addEventListener('click', ()=>{ lPass.type = lPass.type==='password'?'text':'password'; lShow.textContent = lPass.type==='password'? 'Show':'Hide'; });
+  l2faToggle.addEventListener('change', ()=>{ l2fa.hidden = !l2faToggle.checked; if(l2fa.hidden) lOtp.value=''; });
+  document.getElementById('magicLink').addEventListener('click', (e)=>{ e.preventDefault(); if(!isEmail(lEmail.value)){ flash(lMsg,'Enter your email first'); return; } toast('Magic link sent (demo)'); });
+
+  panelLogin.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    if(!isEmail(lEmail.value) || !lPass.value){ flash(lMsg,'Enter a valid email and password'); return; }
+    try{
+      const res = await fetch('/api/login', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:lEmail.value, pass:lPass.value, otp:lOtp.value||null, remember:lRemember.checked})});
+      if(res.ok){ flash(lMsg,'Signed in! Redirecting…'); localStorage.setItem('av_user_email', lEmail.value); return; }
+      throw new Error('no backend');
+    }catch{ flash(lMsg,'Signed in (demo). Backend not connected.'); localStorage.setItem('av_user_email', lEmail.value); }
+  });
+
+  // Signup form
+  const sName = document.getElementById('sName');
+  const sCompany = document.getElementById('sCompany');
+  const sEmail = document.getElementById('sEmail');
+  const sPass = document.getElementById('sPass');
+  const sShow = document.getElementById('sShow');
+  const sBar = document.getElementById('sBar');
+  const sHint = document.getElementById('sHint');
+  const sRole = document.getElementById('sRole');
+  const sTerms = document.getElementById('sTerms');
+  const sNews = document.getElementById('sNews');
+  const sMsg = document.getElementById('sMsg');
+
+  sShow.addEventListener('click', ()=>{ sPass.type = sPass.type==='password'?'text':'password'; sShow.textContent = sPass.type==='password'? 'Show':'Hide'; });
+  sPass.addEventListener('input', ()=>{
+    const {score,label} = strength(sPass.value);
+    sBar.style.width = Math.min(100, (score*25)) + '%';
+    sBar.className = 'bar s' + Math.max(0,Math.min(4,Math.round(score/25)));
+    sHint.textContent = label;
+  });
+
+  panelSignup.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const ok = sName.value && sCompany.value && isEmail(sEmail.value) && sPass.value && sTerms.checked;
+    if(!ok){ flash(sMsg,'Please complete all required fields and accept terms.'); return; }
+    try{
+      const res = await fetch('/api/signup', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name:sName.value, company:sCompany.value, email:sEmail.value, pass:sPass.value, role:sRole.value, opt_in:sNews.checked})});
+      if(res.ok){ flash(sMsg,'Account created! Check your email to verify.'); panelSignup.reset(); return; }
+      throw new Error('no backend');
+    }catch{ flash(sMsg,'Account requested (demo). Backend not connected.'); panelSignup.reset(); }
+  });
+
+  // Simple password strength heuristic (0–100)
+  function strength(p){
+    if(!p) return {score:0,label:'Use 12+ chars with upper/lower, number, and symbol.'};
+    let s = Math.min(50, p.length*4); // length
+    if(/[a-z]/.test(p)) s+=10; if(/[A-Z]/.test(p)) s+=10; if(/[0-9]/.test(p)) s+=10; if(/[^A-Za-z0-9]/.test(p)) s+=20;
+    if(/(.)\1{2,}/.test(p)) s-=10; // repeated chars
+    s = Math.max(0, Math.min(100, s));
+    let label = 'Weak'; if(s>=75) label='Strong'; else if(s>=50) label='Okay'; else label='Weak';
+    return {score:s,label};
+  }
+
+  // OAuth buttons (demo only)
+  document.querySelectorAll('[data-oauth]').forEach(btn=> btn.addEventListener('click', ()=> toast('SSO not wired in this demo')));
+</script>
+</body>
+</html>

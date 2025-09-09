@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aquaverse — OTAs & Resellers</title>
+<meta name="description" content="Everything online travel agents (OTAs) and resellers need to work with Aquaverse: how it works, integration options, ticket catalog, commissions, settlement, reporting, SLAs, brand & assets, compliance, and onboarding." />
+<meta name="theme-color" content="#2563eb" />
+<link rel="icon" href="/media/favicon.ico" />
+<style>
+  :root{
+    --container:1200px; --bg:#ffffff; --text:#0f172a; --muted:#475569; --border:#e5e7eb; --panel:#fff;
+    --blue:#2563eb; --blue-700:#1d4ed8; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --violet:#7c3aed; --cyan:#06b6d4;
+    --shadow:0 8px 26px rgba(2,6,23,.08); --radius:16px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;min-width:0}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial;overflow-x:hidden}
+  img,svg,video{max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--mono);font-size:13px}
+  pre{background:#0f172a;color:#e5e7eb;border-radius:12px;padding:12px;overflow:auto}
+  .container{max-width:var(--container);margin:0 auto;padding:0 16px;overflow-x:clip}
+  .section{padding:clamp(28px,4vw,56px) 0}
+  .muted{color:var(--muted)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;box-shadow:var(--shadow);font-weight:700}
+  .btn:hover{background:#f8fafc}
+  .btn:focus-visible{outline:3px solid #93c5fd; outline-offset:2px}
+  .btn-primary{background:var(--blue);border-color:transparent;color:#fff; padding: 10px; border-radius: 10px;}
+  .btn-primary:hover{background:var(--blue-700)}
+  .pill{display:inline-flex;align-items:center;border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:var(--shadow)}
+  .badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;background:#fff}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 0}
+  .hero{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-bottom:1px solid var(--border)}
+  .hero h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.02em;margin:.2em 0 .1em}
+
+  /* Layout */
+  .page{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,30vw,360px);gap:clamp(14px,2vw,24px);align-items:start}
+  @media (max-width:1100px){.page{grid-template-columns:1fr}}
+  .sticky{position:sticky;top:86px;height:max-content}
+
+  /* Grids */
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .grid-2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+
+  /* Tables */
+  .table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
+  table{width:100%;border-collapse:collapse;min-width:640px}
+  th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+
+  details>summary{cursor:pointer;user-select:none}
+
+  footer{border-top:1px solid var(--border);margin-top:40px}
+  .break{word-break:break-word;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+ <style>
+        :root {
+            --container: 1200px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --border: #e2e8f0;
+            --radius-xl: 12px;
+            --blue: #3b82f6;
+            --blue-700: #1d4ed8;
+            --emerald: #10b981;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+        .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-8 { gap: 32px; }
+        .fw-700 { font-weight: 700; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .underline { text-decoration: underline; }
+        .muted { color: var(--muted); }
+
+        .hidden-sm { display: flex; }
+        @media (max-width: 1024px) { 
+            .hidden-sm { display: none; } 
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 40px; 
+            background: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-radius: 18px; 
+            padding: 12px 20px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            box-shadow: var(--shadow); 
+            transition: .2s ease; 
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-700); }
+        .btn-secondary { background: #fff; color: #0f172a; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .status-dot { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            background: var(--emerald); 
+        }
+
+        /* Top utility bar */
+        .util { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 8px 0;
+        }
+        .util-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+
+        .marquee { 
+            overflow: hidden; 
+            white-space: nowrap; 
+        }
+        .marquee > div { 
+            display: inline-block; 
+            padding-left: 100%; 
+            animation: marquee 18s linear infinite; 
+        }
+        .marquee:hover > div { 
+            animation-play-state: paused; 
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main navbar */
+        .navbar { 
+            background: #fff; 
+            border-bottom: 1px solid var(--border); 
+            padding: 14px 0;
+        }
+        .nav-content { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+        }
+        .nav-left { 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+        }
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button */
+        .dropdown-btn {
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-btn:hover,
+        .dropdown.active .dropdown-btn {
+            background-color: #f1f5f9;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+
+        .dropdown.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 16px;
+            min-width: 320px;
+            z-index: 1000;
+            
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.2s ease;
+        }
+
+        .dropdown.active .dropdown-menu,
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+/* ---------- DROP-IN FIX ---------- */
+.dropdown-grid{
+  display:grid;
+  gap:8px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+/* single-item menus (About) – optional centre */
+.dropdown-grid[style*="grid-template-columns:1fr"]{
+  justify-items:center;
+}
+
+@media(max-width:768px){
+  .dropdown-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+        .dropdown-item {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.15s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .dropdown-item-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-item-desc {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Demo content */
+        .demo-content {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .demo-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top utility bar -->
+    <div class="util">
+        <div class="container util-row">
+            <div class="marquee">
+                <div>
+                    <a href="#updates" class="underline">New: Peak Season Partner Toolkit 2025 is live — Download the kit</a>
+                </div>
+            </div>
+            <div class="hidden-sm flex items-center gap-8">
+                <a href="#lang" class="underline">EN</a>
+                <a href="#status" class="flex items-center gap-4">
+                    <span class="status-dot"></span>
+                    <span>Status</span>
+                </a>
+                <a href="/login/login.html" class="underline">Partner Login</a>
+                <a href="/contact/contact.html" class="underline">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navbar -->
+    <div class="navbar">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="/index.html" class="flex items-center gap-4">
+                    <div class="logo"><img src="/media/aquaverselogo-alt.svg"></div>
+                    <span class="fw-700">Aquaverse Partners</span>
+                </a>
+            </div>
+
+            <nav class="nav-menu hidden-sm">
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Build
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/doc/doc.html" class="dropdown-item">
+                                <div class="dropdown-item-title">API Docs</div>
+                                <div class="dropdown-item-desc">REST/GraphQL, quick starts, SDKs.</div>
+                            </a>
+                            <a href="/status/status.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Status</div>
+                                <div class="dropdown-item-desc">All systems operational.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Sell
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/catalog/cat.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Ticket Catalog</div>
+                                <div class="dropdown-item-desc">All products & pricing.</div>
+                            </a>
+                            <a href="/corporate/corp.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Corporate Bookings</div>
+                                <div class="dropdown-item-desc">Groups, MICE, offsites.</div>
+                            </a>
+                            <a href="/comission&terms/terms.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Commission & Terms</div>
+                                <div class="dropdown-item-desc">Clear revenue share.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Operate
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+
+                            <a href="/qr spec/qr.html" class="dropdown-item">
+                                <div class="dropdown-item-title">QR Specs</div>
+                                <div class="dropdown-item-desc">Formats, DPI, samples.</div>
+                            </a>
+                            <a href="/inatgration/intagration.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Integrations</div>
+                                <div class="dropdown-item-desc">Soraso, Webflow Orders API.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Market
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/Media Room/media.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Media Library</div>
+                                <div class="dropdown-item-desc">Logos, images, videos.</div>
+                            </a>
+                            <a href="/brand guidline/brand.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Brand Guidelines</div>
+                                <div class="dropdown-item-desc">Usage rules & assets.</div>
+                            </a>
+                            <a href="/co-op market/market.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Co‑op Campaigns</div>
+                                <div class="dropdown-item-desc">Ready-to-run kits.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Learn
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/training_videos/videos.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Training Videos</div>
+                                <div class="dropdown-item-desc">Park 101, Sales, Ops.</div>
+                            </a>
+                            <a href="/webinars/webinars.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Webinars</div>
+                                <div class="dropdown-item-desc">Upcoming partner sessions.</div>
+                            </a>
+                            <a href="/knowledge_base/knowledge.html" class="dropdown-item">
+                                <div class="dropdown-item-title">Knowledge Base</div>
+                                <div class="dropdown-item-desc">FAQs & guides.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        About
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <a href="/about/about.html" class="dropdown-item">
+                                <div class="dropdown-item-title">What is Aquaverse</div>
+                                <div class="dropdown-item-desc">The world of Sony IP.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="hidden-sm flex items-center gap-4">
+                <a class="btn btn-primary" href="/signup/signup.html">Get API Key ➜</a>
+                <a class="btn btn-secondary" href="/corporate/corp.html">Corporate Booking ➜</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add click functionality for dropdowns
+        document.querySelectorAll('.dropdown-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const dropdown = btn.closest('.dropdown');
+                const isActive = dropdown.classList.contains('active');
+                
+                // Close all other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+                
+                // Toggle current dropdown
+                if (!isActive) {
+                    dropdown.classList.add('active');
+                }
+                
+                e.stopPropagation();
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+        });
+
+        // Prevent dropdown from closing when clicking inside it
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+
+<section class="hero section" aria-labelledby="page-title">
+  <div class="container">
+    <div class="badge">For OTAs & Resellers</div>
+    <h1 id="page-title">Sell Aquaverse Tickets with Confidence</h1>
+    <p class="muted">All the info you need in one place: how it works, integration choices, SLAs, payouts, brand rules, and more.</p>
+    <div class="row" style="margin-top:8px;gap:8px">
+      <a class="btn-primary" href="/api-signup.html">Request API access</a>
+      <a class="btn" href="/catalog.html">Browse ticket catalog</a>
+      <a class="btn" href="/media.html">Get brand assets</a>
+      <a class="btn" href="/training.html">Training videos</a>
+    </div>
+  </div>
+</section>
+
+<main id="main" class="container section page" role="main">
+  <!-- LEFT: content -->
+  <div style="display:grid;gap:16px;min-width:0">
+
+    <!-- At a glance -->
+    <section id="glance" class="card">
+      <h2 style="margin-top:0">At a glance</h2>
+      <div class="kpis">
+        <div class="card" style="padding:12px"><div class="muted">Markets</div><div><strong>Global</strong> • multi‑currency • multi‑lang</div></div>
+        <div class="card" style="padding:12px"><div class="muted">Fulfilment</div><div>Instant e‑tickets (QR), PDF, wallet</div></div>
+        <div class="card" style="padding:12px"><div class="muted">Support</div><div>SEV‑1 24/7 • SLAs below</div></div>
+        <div class="card" style="padding:12px"><div class="muted">Channels</div><div>API • Checkout link • Manual</div></div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="card">
+      <h2 style="margin:0 0 6px">How it works</h2>
+      <ol style="padding-left:18px;margin:6px 0" class="break">
+        <li><strong>Access</strong> — Request credentials for <a href="/docs.html">API</a> or use hosted checkout links.</li>
+        <li><strong>Sell</strong> — Query availability & pricing, show slots, collect payment, confirm terms.</li>
+        <li><strong>Issue</strong> — We generate e‑tickets with secure QR; you deliver to the guest.</li>
+        <li><strong>Scan</strong> — QR validated at gate; live status on <a href="/status.html">Status</a>.</li>
+        <li><strong>Settle</strong> — Net or gross models; payouts & reports on agreed cadence.</li>
+      </ol>
+      <details><summary><strong>Common guest journey</strong></summary>
+        <div class="grid-2" style="margin-top:8px">
+          <div class="card"><strong>Pre‑purchase</strong><ul style="padding-left:18px;margin:6px 0"><li>Real‑time price & slots</li><li>Localized content & currency</li><li>Upsells: add‑ons, bundles</li></ul></div>
+          <div class="card"><strong>Post‑purchase</strong><ul style="padding-left:18px;margin:6px 0"><li>E‑ticket delivery + wallet</li><li>Change window & refund policy</li><li>Guest support handoff</li></ul></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Integration options -->
+    <section id="integrations" class="card">
+      <div class="row"><h2 style="margin:0">Integration options</h2><a class="btn" href="/docs.html">Read full docs</a></div>
+      <div class="grid-2">
+        <article class="card">
+          <h3 style="margin:0 0 6px">Direct API</h3>
+          <p class="muted">Full control of search, availability, pricing, order create, cancel, refund, and webhooks.</p>
+          <ul style="padding-left:18px;margin:6px 0"><li>Products, calendars, slots</li><li>Live pricing / promos</li><li>Order create / cancel</li><li>Webhooks for state</li></ul>
+          <a class="btn" href="/api-signup.html">Get API keys</a>
+        </article>
+        <article class="card">
+          <h3 style="margin:0 0 6px">Hosted Checkout</h3>
+          <p class="muted">Simplest start: link to our checkout per product/slot; we handle payment & issuance.</p>
+          <ul style="padding-left:18px;margin:6px 0"><li>Deep links per product</li><li>Localization built‑in</li><li>Brand‑safe templates</li></ul>
+          <a class="btn" href="/catalog.html">Get links</a>
+        </article>
+        <article class="card">
+          <h3 style="margin:0 0 6px">Manual (CSV)</h3>
+          <p class="muted">Low‑volume fallback: we allocate a block and reconcile via CSV or portal.</p>
+          <ul style="padding-left:18px;margin:6px 0"><li>Block allocation</li><li>Daily reconciliation</li><li>Manual refunds</li></ul>
+          <a class="btn" href="/contact.html">Contact sales</a>
+        </article>
+      </div>
+
+      <div class="table-wrap" style="margin-top:10px">
+        <table aria-label="Compare options">
+          <thead><tr><th>Capability</th><th>Direct API</th><th>Hosted</th><th>Manual</th></tr></thead>
+          <tbody>
+            <tr><td>Live availability & pricing</td><td>✅</td><td>✅</td><td>⚪</td></tr>
+            <tr><td>Own payment</td><td>✅</td><td>—</td><td>—</td></tr>
+            <tr><td>Refunds & changes</td><td>✅ via API</td><td>✅ via portal</td><td>Manual</td></tr>
+            <tr><td>Time to launch</td><td>2–4 weeks</td><td>1–3 days</td><td>1–3 days</td></tr>
+            <tr><td>Payout model</td><td>Net or Gross</td><td>Gross only</td><td>Net</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Ticketing specifics -->
+    <section id="ticketing" class="card">
+      <h2 style="margin:0 0 6px">Ticketing specifics</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 6px">Products & SKUs</h3>
+          <ul style="padding-left:18px;margin:6px 0"><li>Day passes, bundles, seasonal events</li><li>Age bands & eligibility checks</li><li>Add‑ons: lockers, meals</li></ul>
+          <a class="btn" href="/catalog.html">See catalog</a>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Calendars & slots</h3>
+          <ul style="padding-left:18px;margin:6px 0"><li>Operating calendar & closures</li><li>Timed entry windows</li><li>Capacity control & holdbacks</li></ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Barcodes & delivery</h3>
+          <ul style="padding-left:18px;margin:6px 0"><li>Secure QR (rotating)</li><li>PDF + wallet pass</li><li>Anti‑fraud measures</li></ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Changes & refunds</h3>
+          <ul style="padding-left:18px;margin:6px 0"><li>Channel‑specific policies</li><li>API cancel/refund where allowed</li><li>Blackouts & windows</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commission calculator -->
+    <section id="pricing" class="card">
+      <div class="row"><h2 style="margin:0">Commission & pricing</h2><a class="btn" href="/commission-terms.html">View terms</a></div>
+      <p class="muted">Example calculator (client‑side only). Your agreement prevails.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="grid-2">
+            <label class="pill" style="gap:6px">Ticket price <input id="price" class="btn" type="number" value="1200" min="0" step="10" style="width:140px"></label>
+            <label class="pill" style="gap:6px">Commission % <input id="comm" class="btn" type="number" value="15" min="0" max="50" step="0.5" style="width:140px"></label>
+          </div>
+          <div class="grid-2" style="margin-top:8px">
+            <label class="pill" style="gap:6px">Card/FX fee % <input id="fee" class="btn" type="number" value="2.9" min="0" step="0.1" style="width:140px"></label>
+            <label class="pill" style="gap:6px">Currency <input id="cur" class="btn" value="THB" style="width:140px"></label>
+          </div>
+        </div>
+        <div class="card" id="calcOut">
+          <div><strong>Partner earns:</strong> <span id="pEarn">—</span></div>
+          <div><strong>Aquaverse receives:</strong> <span id="aRecv">—</span></div>
+          <div class="muted" style="font-size:12px;margin-top:6px">Assumes gross model with fees on partner side. For net model, fees may differ.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settlement & reporting -->
+    <section id="settlement" class="card">
+      <h2 style="margin:0 0 6px">Settlement & reporting</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 6px">Payout cadence</h3>
+          <ul style="padding-left:18px;margin:6px 0"><li>Weekly (Mon close) or bi‑weekly</li><li>Net‑of‑commission or gross remittance</li><li>Currency: THB or agreed FX</li></ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Reports</h3>
+          <ul style="padding-left:18px;margin:6px 0"><li>Sales by product/date/channel</li><li>Refunds & chargebacks</li><li>Settlement statement CSV</li></ul>
+          <button class="btn" id="dlSample">Download sample CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAs & support -->
+    <section id="sla" class="card">
+      <h2 style="margin:0 0 6px">Support & SLAs</h2>
+      <div class="grid-2">
+        <div class="card"><strong>SEV‑1</strong><p class="muted">Critical outage or gate blocked</p><div class="badge">30 min ack • 24/7</div></div>
+        <div class="card"><strong>SEV‑2</strong><p class="muted">Degraded service</p><div class="badge">2 h ack • business hours</div></div>
+        <div class="card"><strong>SEV‑3</strong><p class="muted">Minor issue</p><div class="badge">1 business day</div></div>
+        <div class="card"><strong>Channels</strong><p class="muted">Email & hotline</p><div class="badge">support@aquaverse.com</div></div>
+      </div>
+    </section>
+
+    <!-- Brand & assets -->
+    <section id="brand" class="card">
+      <h2 style="margin:0 0 6px">Brand & assets</h2>
+      <p class="muted">Use approved logos and images. No edits to the wordmark. Follow co‑branding and legal lines.</p>
+      <div class="row" style="gap:8px">
+        <a class="btn" href="/media.html">Media room</a>
+        <a class="btn" href="/commission-terms.html#brand">Brand rules</a>
+      </div>
+    </section>
+
+    <!-- Compliance -->
+    <section id="compliance" class="card">
+      <h2 style="margin:0 0 6px">Compliance</h2>
+      <div class="grid-2">
+        <div class="card"><strong>Payments</strong><p class="muted">PCI‑DSS for card handling on hosted checkout.</p></div>
+        <div class="card"><strong>Data</strong><p class="muted">GDPR‑aligned guest data processing. DPA on request.</p></div>
+        <div class="card"><strong>Security</strong><p class="muted">HMAC webhooks, rotating QR, IP allowlists (API).</p></div>
+        <div class="card"><strong>Accessibility</strong><p class="muted">WCAG‑aware templates and alt text on assets.</p></div>
+      </div>
+    </section>
+
+    <!-- Getting started checklist -->
+    <section id="onboarding" class="card">
+      <h2 style="margin:0 0 6px">Getting started (checklist)</h2>
+      <ol id="steps" style="padding-left:18px;margin:6px 0">
+        <li><label class="pill" style="gap:6px"><input type="checkbox" data-step="api"> Request API keys or hosted links</label></li>
+        <li><label class="pill" style="gap:6px"><input type="checkbox" data-step="catalog"> Map products to your catalog</label></li>
+        <li><label class="pill" style="gap:6px"><input type="checkbox" data-step="flows"> Implement booking & cancel flows</label></li>
+        <li><label class="pill" style="gap:6px"><input type="checkbox" data-step="webhooks"> Configure webhooks & retries</label></li>
+        <li><label class="pill" style="gap:6px"><input type="checkbox" data-step="refunds"> Align refund/change policy</label></li>
+        <li><label class="pill" style="gap:6px"><input type="checkbox" data-step="brand"> Load approved brand assets</label></li>
+        <li><label class="pill" style="gap:6px"><input type="checkbox" data-step="train"> Watch training videos</label></li>
+        <li><label class="pill" style="gap:6px"><input type="checkbox" data-step="settle"> Confirm payout cadence & currency</label></li>
+      </ol>
+      <div class="row"><div class="badge" id="progress">0/8 done</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="resetSteps">Reset</button><a class="btn" href="/contact.html">Talk to us</a></div></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="card">
+      <h2 style="margin:0 0 6px">FAQ (OTAs & Resellers)</h2>
+      <details><summary><strong>Do you support reseller net‑rates and promo codes?</strong></summary><p class="muted">Yes. We can configure channel‑specific net rates and promotional codes with validity windows.</p></details>
+      <details><summary><strong>How are no‑shows handled?</strong></summary><p class="muted">No‑show handling follows the product policy. Typically non‑refundable after entry window closes.</p></details>
+      <details><summary><strong>Can we partial‑refund add‑ons?</strong></summary><p class="muted">Where allowed, add‑ons can be refunded independently if unused.</p></details>
+      <details><summary><strong>How do we avoid over‑selling?</strong></summary><p class="muted">Use live availability; respect holdbacks; retry with backoff on 409 responses.</p></details>
+      <details><summary><strong>Do you provide a sandbox?</strong></summary><p class="muted">Yes. Separate credentials and test SKUs for non‑production flows.</p></details>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="card">
+      <div class="row"><h2 style="margin:0">Ready to partner?</h2><span class="badge">Bangkok time: <span id="bkkTime">—</span></span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn-primary" href="/api-signup.html">Request API access</a>
+        <a class="btn" href="/contact.html">Contact Partnerships</a>
+        <a class="btn" href="mailto:partners@aquaverse.com">Email us</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- RIGHT: sticky TOC / quick find -->
+  <aside class="sticky" aria-label="On this page">
+    <section class="card">
+      <div class="row" style="gap:8px"><h3 style="margin:0">On this page</h3><span class="badge" id="reading">—</span></div>
+      <div style="display:grid;gap:8px">
+        <input id="finder" type="search" class="btn" placeholder="Quick find section…" aria-label="Quick find" />
+        <nav id="toc" style="display:grid;gap:6px"></nav>
+      </div>
+    </section>
+    <section class="card">
+      <h3 style="margin:0 0 6px">Quick links</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="pill" href="/docs.html#products">API: Products</a>
+        <a class="pill" href="/docs.html#orders">API: Orders</a>
+        <a class="pill" href="/docs.html#webhooks">API: Webhooks</a>
+        <a class="pill" href="/status.html">Status</a>
+        <a class="pill" href="/media.html">Media room</a>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="container" style="padding:20px 0;display:flex;justify-content:space-between;align-items:center">
+    <div class="muted" style="font-size:12px">© <span id="year"></span> Columbia Pictures Aquaverse.</div>
+    <div style="display:flex;gap:10px;font-size:12px" class="muted"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+  // Year & Bangkok clock
+  document.getElementById('year').textContent = new Date().getFullYear();
+  function updateBkk(){ try{ const fmt = new Intl.DateTimeFormat(undefined,{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'}); document.getElementById('bkkTime').textContent = fmt.format(new Date()); }catch{ document.getElementById('bkkTime').textContent = '—'; } }
+  updateBkk(); setInterval(updateBkk, 60000);
+
+  // Commission calculator
+  const price = document.getElementById('price');
+  const comm = document.getElementById('comm');
+  const fee = document.getElementById('fee');
+  const cur = document.getElementById('cur');
+  const pEarn = document.getElementById('pEarn');
+  const aRecv = document.getElementById('aRecv');
+  function fmt(n){ return (cur.value||'THB') + ' ' + Number(n).toLocaleString(undefined,{maximumFractionDigits:2}); }
+  function recalc(){ const P=Number(price.value||0); const C=(Number(comm.value||0)/100); const F=(Number(fee.value||0)/100); const partner=P*C - P*C*F; const aqua=P - P*C; pEarn.textContent=fmt(partner); aRecv.textContent=fmt(aqua); }
+  [price,comm,fee,cur].forEach(el=> el.addEventListener('input', recalc)); recalc();
+
+  // Sample CSV
+  document.getElementById('dlSample').addEventListener('click', ()=>{
+    const rows = [['date','order_id','product','qty','gross','commission','net','channel'],
+      ['2025-08-01','ord_001','Day Pass Adult',2,2400,360,2040,'OTA'],
+      ['2025-08-01','ord_002','Day Pass Child',1,800,120,680,'OTA'],
+      ['2025-08-02','ord_003','Bundle (2+1)',1,3000,450,2550,'Reseller']];
+    const csv = rows.map(r=> r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv],{type:'text/csv'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='aquaverse_sample_settlement.csv'; a.click(); URL.revokeObjectURL(url);
+  });
+
+  // Checklist progress
+  const KEY='av_ota_steps_v1';
+  const steps = document.querySelectorAll('#steps [data-step]');
+  const progress = document.getElementById('progress');
+  const saved = JSON.parse(localStorage.getItem(KEY)||'{}');
+  steps.forEach(cb=>{ const k=cb.getAttribute('data-step'); cb.checked = !!saved[k]; cb.addEventListener('change', ()=>{ saved[k]=cb.checked; localStorage.setItem(KEY, JSON.stringify(saved)); updateProg(); }); });
+  function updateProg(){ const done = Object.values(saved).filter(Boolean).length; progress.textContent = `${done}/${steps.length} done`; }
+  updateProg();
+  document.getElementById('resetSteps').addEventListener('click', ()=>{ if(confirm('Reset checklist?')){ localStorage.removeItem(KEY); steps.forEach(cb=> cb.checked=false); Object.keys(saved).forEach(k=> delete saved[k]); updateProg(); }});
+
+  // TOC build + quick find
+  const toc = document.getElementById('toc');
+  const finder = document.getElementById('finder');
+  const sections = [...document.querySelectorAll('main h2')].map(h=>({id:h.parentElement.id || h.id || h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-'), text:h.textContent.trim()}));
+  sections.forEach(s=>{ const sec=document.getElementById(s.id) || (document.getElementById(s.text)||null); if(!sec){ (h=>{ h.parentElement.id=s.id; })(document.querySelector(`h2:contains('${s.text}')`)||{}); }
+    const a=document.createElement('a'); a.href='#'+s.id; a.textContent=s.text; a.className='btn'; a.style.whiteSpace='nowrap'; toc.appendChild(a);
+  });
+  finder.addEventListener('input', ()=>{
+    const q = finder.value.toLowerCase(); [...toc.querySelectorAll('a')].forEach(a=> a.style.display = a.textContent.toLowerCase().includes(q)?'flex':'none');
+  });
+
+  // Highlight current section
+  const reading = document.getElementById('reading');
+  const obs = new IntersectionObserver(entries=>{
+    const vis = entries.filter(e=> e.isIntersecting).sort((a,b)=> b.intersectionRatio - a.intersectionRatio)[0];
+    if(!vis) return; const id=vis.target.id; const link = toc.querySelector(`a[href="#${CSS.escape(id)}"]`); if(link){ reading.textContent = link.textContent; [...toc.querySelectorAll('a')].forEach(a=> a.style.opacity = (a===link? '1':'0.6')); }
+  }, {rootMargin:'-40% 0px -55% 0px', threshold:[0,0.25,0.5,0.75,1]});
+  document.querySelectorAll('section.card[id]').forEach(sec=> obs.observe(sec));
+
+  // Safe CSS.escape polyfill for older browsers
+  if(typeof CSS==='undefined' || typeof CSS.escape!=='function'){ window.CSS={escape:(s)=> String(s).replace(/[^a-zA-Z0-9_\-]/g, '_')}; }
+</script>
+</body>
+</html>
